@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.lobpondorje.gommeditation",
+      "sha256_cert_fingerprints": [
+        "8F:53:F6:E7:04:F5:CA:7E:3D:90:20:C8:CD:DA:08:F8:BE:E4:47:50:8B:10:C5:04:56:65:55:76:36:E8:3F:F1"
+      ]
+    }
+  }
+]
