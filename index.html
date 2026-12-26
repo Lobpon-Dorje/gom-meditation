@@ -1,0 +1,2453 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>불교 명상 곰</title>
+<meta name="description" content="금암불학선원(쎄르닥링) 명상 지침서 1 기반의 불교 명상 타이머 — 싱잉볼 타종, 7지좌법, 소연경, 수행 기록">
+<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="불교 명상 곰">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+/*
+  Design Exploration (own-look.md):
+  User explicitly chose a MUJI (무인양품) clean, minimal, unembellished aesthetic:
+  - Light: unbleached cotton #f7f6f2, pure flat #ffffff, hairline #e2dfd7, charcoal #232321,
+    single quiet MUJI burgundy-brown accent #7b2e2a for focal points only. Zero drop shadows.
+  - Dark: quiet charcoal #181816, flat #20201d, hairline #32322d, off-white #eceae4.
+  - Typography: crisp Pretendard throughout + JetBrains Mono for timer digits.
+*/
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-alt: #efeee9;
+  --ink: #232321;
+  --ink-muted: #5f5e59;
+  --ink-soft: #87857f;
+  --border: #e2dfd7;
+  --border-strong: #c9c5bc;
+
+  --maroon: #232321;
+  --maroon-soft: #f0eee9;
+  --brass: #7b2e2a;
+  --brass-soft: #f5efee;
+  --calm: #3b4f41;
+  --calm-soft: #eef2ef;
+  --shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181816;
+    --surface: #20201d;
+    --surface-alt: #282824;
+    --ink: #eceae4;
+    --ink-muted: #b5b2aa;
+    --ink-soft: #8b8880;
+    --border: #32322d;
+    --border-strong: #464640;
+
+    --maroon: #eceae4;
+    --maroon-soft: #2a2a26;
+    --brass: #c97f79;
+    --brass-soft: #2e2423;
+    --calm: #92b09b;
+    --calm-soft: #222924;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Header */
+header {
+  padding: 24px 0 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.tib-top {
+  font-size:15.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+header h1 {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  font-size:29px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+header .sub {
+  margin: 6px 0 0;
+  font-size:16px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Main Tabs - MUJI underline */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: 0 0 18px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  padding: 0 2px;
+  min-height: 48px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.tab-btn.active {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+  box-shadow: none;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Card base - flat hairline */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 18px;
+  margin-bottom: 12px;
+  box-shadow: none;
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-family: "Pretendard", sans-serif;
+  font-size:20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.card .lead {
+  margin: 0 0 14px;
+  font-size:16px;
+  color: var(--ink-muted);
+}
+
+/* Timer Dial - ultra clean hairline ring */
+.timer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 4px;
+}
+.dial-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dial-wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.dial-wrap circle { stroke-width: 3.5; }
+.dial-center {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  max-width: 176px;
+  padding: 0 6px;
+}
+.phase-label {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.time-display {
+  font-family: "JetBrains Mono", monospace;
+  font-size:48px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.time-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+/* Duration Grid (all 9 requested durations) */
+.dur-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+  margin: 20px 0 16px;
+}
+@media (min-width: 600px) {
+  .dur-grid { grid-template-columns: repeat(5, 1fr); }
+}
+.dur-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size:16.5px;
+  font-weight: 500;
+  min-height: 48px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.dur-btn:active { opacity: 0.85; }
+.dur-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* Controls Row */
+.timer-controls {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.btn-primary {
+  flex: 1.5;
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: inherit;
+  font-size:17.5px;
+  font-weight: 600;
+  min-height: 48px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-primary:active { opacity: 0.88; }
+.btn-secondary {
+  flex: 1;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size:17px;
+  font-weight: 500;
+  min-height: 48px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Options strip */
+.opts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+  width: 100%;
+}
+.opt-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.opt-box label {
+  font-size:14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.opt-box select {
+  appearance: none;
+  width: 100%;
+  min-height: 36px;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size:16.5px;
+  font-weight: 500;
+  padding: 0 2px;
+}
+
+/* Breath Counter (수식관 1~10) */
+.breath-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.breath-info h3 {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  font-size:18px;
+  font-weight: 700;
+}
+.breath-info p {
+  margin: 4px 0 0;
+  font-size:15.5px;
+  color: var(--ink-muted);
+}
+.breath-tap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.breath-circle {
+  appearance: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size:26.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.breath-circle span {
+  font-family: "Pretendard", sans-serif;
+  font-size:12px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+.breath-reset {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-muted);
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size:15.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Vairocana 7-Point Posture Checklist */
+.posture-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size:15.5px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+.posture-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+.posture-item {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 14px 4px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  min-height: 58px;
+}
+.posture-item.checked {
+  background: transparent;
+}
+.posture-item.checked .p-title {
+  color: var(--ink-soft);
+}
+.p-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size:14.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.posture-item.checked .p-num {
+  background: var(--ink);
+  color: var(--bg);
+}
+.p-title {
+  font-weight: 600;
+  font-size:17px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.p-tib {
+  font-size:16px;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.p-desc {
+  margin-top: 4px;
+  font-size:16px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.p-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size:14.5px;
+  margin-top: 3px;
+}
+.posture-item.checked .p-check {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Guide Accordion */
+.guide-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.toggle-chip {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size:15.5px;
+  font-weight: 500;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.toggle-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+details.chap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+details.chap summary {
+  list-style: none;
+  padding: 15px 16px;
+  font-family: "Pretendard", sans-serif;
+  font-weight: 600;
+  font-size:18px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 50px;
+}
+details.chap summary::-webkit-details-marker { display: none; }
+details.chap summary::after {
+  content: "+";
+  font-size:20.5px;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+details.chap[open] summary::after { content: "−"; }
+.chap-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--border);
+  font-size:17px;
+}
+.verse {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+.verse-src {
+  font-size:14px;
+  font-weight: 600;
+  color: var(--brass);
+  margin-bottom: 6px;
+}
+.verse-tib {
+  font-size:18px;
+  color: var(--ink);
+  line-height: 1.8;
+  margin: 4px 0;
+}
+.verse-phon {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size:16px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin: 6px 0;
+  line-height: 1.56;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.verse-ko {
+  font-size: 18px;
+  color: var(--ink);
+  margin: 6px 0 0;
+  font-family: "Pretendard", sans-serif;
+  font-weight: 400;
+  line-height: 1.56;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+body.hide-tib .verse-tib { display: none; }
+body.hide-phon .verse-phon { display: none; }
+
+/* Log & Post-session Check */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.stat-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size:24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.stat-lbl {
+  font-size:14px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.state-picks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.state-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size:16px;
+  font-weight: 500;
+  min-height: 48px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.state-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+textarea.memo {
+  width: 100%;
+  min-height: 76px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size:17px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.log-item {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-radius: 0;
+  padding: 12px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.log-item:last-child { border-bottom: 0; }
+.log-meta {
+  font-size:14.5px;
+  color: var(--ink-soft);
+}
+.log-title {
+  font-weight: 600;
+  font-size:17px;
+  margin-top: 2px;
+}
+.log-memo {
+  font-size:16px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+.log-del {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size:22px;
+  min-width: 36px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+/* Completion Modal inside page */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: none;
+}
+.modal-card h3 {
+  margin: 0 0 6px;
+  font-family: "Pretendard", sans-serif;
+  font-size:21px;
+  font-weight: 700;
+}
+.modal-card p {
+  margin: 0 0 12px;
+  font-size:16.5px;
+  color: var(--ink-muted);
+}
+
+/* Thangka / Object of Concentration (소연) */
+.thangka-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.thangka-img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+}
+.thangka-caption {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+.thangka-note {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.thangka-modal {
+  position: fixed;
+  inset: 0;
+  background: #0d0d0c;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px calc(24px + env(safe-area-inset-bottom));
+  z-index: 80;
+  gap: 12px;
+}
+.thangka-modal.open { display: flex; }
+.thangka-modal img {
+  max-width: 100%;
+  max-height: calc(100vh - 110px);
+  object-fit: contain;
+  border-radius: 2px;
+}
+.thangka-modal .tm-cap {
+  color: #6e6d68;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-align: center;
+  line-height: 1.5;
+}
+.thangka-modal .tm-close {
+  appearance: none;
+  border: 1px solid rgba(110, 109, 104, 0.38);
+  background: transparent;
+  color: #6e6d68;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.foot-note {
+  text-align: center;
+  font-size:14.5px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.foot-link:active {
+  background: var(--border);
+}
+.settings-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.settings-links-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 0 0 2px;
+}
+.settings-link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-link {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.settings-link small {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.settings-link:active {
+  background: var(--border);
+}
+.settings-email-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.settings-email-addr {
+  padding: 8px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---- i18n: settings button & language sheet ---- */
+.head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.head-top .tib-top { flex: 1 1 auto; min-width: 0; }
+.settings-btn {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.settings-btn:active { opacity: 0.8; }
+.settings-btn svg { display: block; flex: 0 0 auto; }
+.lang-code { line-height: 1; }
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  margin: 4px 0 14px;
+}
+.lang-opt {
+  appearance: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.lang-opt .lang-check { color: transparent; font-size: 15px; line-height: 1; }
+.lang-opt.active { color: var(--ink); font-weight: 700; }
+.lang-opt.active .lang-check { color: var(--brass); }
+.lang-opt .lang-sub { font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+
+/* ---- i18n: language-specific typography ---- */
+html[lang="en"] .opts-grid, html[lang="ja"] .opts-grid { grid-template-columns: 1fr; }
+html[lang="en"] .state-btn { font-size: 14.5px; letter-spacing: -0.01em; padding: 0 4px; }
+html[lang="ja"] .state-btn { font-size: 15px; padding: 0 4px; }
+.guide-tools { flex-wrap: wrap; }
+html[lang="ja"] .tab-btn { font-size: 14px; letter-spacing: -0.02em; }
+html[lang="en"] .tab-btn { font-size: 14px; letter-spacing: -0.03em; }
+@media (max-width: 359px) {
+  html[lang="ja"] .tab-btn, html[lang="en"] .tab-btn { font-size: 12px; }
+}
+html[lang="en"] .verse-ko, html[lang="ja"] .verse-ko,
+html[lang="en"] .time-sub, html[lang="ja"] .time-sub,
+html[lang="en"] .thangka-note, html[lang="ja"] .thangka-note,
+html[lang="en"] .quote-text, html[lang="ja"] .quote-text,
+html[lang="en"] .p-desc, html[lang="ja"] .p-desc {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+html[lang="en"] .verse-ko, html[lang="ja"] .verse-ko { letter-spacing: 0; }
+/* ---- PWA: practice screen (dim filter + wake lock badge) ---- */
+.dim-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  -webkit-transition: opacity 0.4s ease;
+  z-index: 45;
+}
+.dim-overlay.on { opacity: var(--dim-strength, 0); }
+
+.dim-row {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dim-row-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.dim-opts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.dim-opt {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  word-break: keep-all;
+  min-height: 44px;
+  padding: 4px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.dim-opt.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.dim-hint {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+html[lang="en"] .dim-opts, html[lang="ja"] .dim-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.practice-status {
+  width: 100%;
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+}
+.ps-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.ps-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  flex: 0 0 auto;
+}
+.ps-dot.on { background: var(--brass); border-color: var(--brass); }
+.ps-item.off .ps-dot { opacity: 0.45; }
+
+.settings-notes {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.settings-note {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="head-top">
+      <div class="tib-top">༄༅། །གསེར་བྲག་གླིང་གི་སྒོམ་པའི་གདམས་ངག་བཞུགས་སོ།།</div>
+      <button type="button" class="settings-btn" id="settingsBtn" aria-label="설정" data-i18n-aria="settings.aria"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9.1a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"/></svg><span class="lang-code" id="langCode">KO</span></button>
+    </div>
+    <h1 data-i18n="ui.title">불교 명상 곰 <span style="font-size:19px;font-weight:400;color:var(--brass);">(སྒོམ།)</span></h1>
+    <p class="sub" data-i18n="ui.sub">금암불학선원(쎄르닥링) 명상 지침서 1 기반의 명상 앱<br>— 명상의 기본, 수식관 실참 —</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="명상 메뉴" data-i18n-aria="ui.nav.aria">
+    <button type="button" class="tab-btn active" data-tab="timer" data-i18n="tab.timer">타이머</button>
+    <button type="button" class="tab-btn" data-tab="posture" data-i18n="tab.posture">7지좌법</button>
+    <button type="button" class="tab-btn" data-tab="object" data-i18n="tab.object">소연경</button>
+    <button type="button" class="tab-btn" data-tab="guide" data-i18n="tab.guide">지침서</button>
+    <button type="button" class="tab-btn" data-tab="log" data-i18n="tab.log">기록</button>
+  </nav>
+
+  <!-- TAB 1: TIMER -->
+  <section class="panel active" id="panel-timer">
+    <div class="card">
+      <div class="timer-stage">
+        <div class="dial-wrap">
+          <svg viewBox="0 0 244 244" aria-hidden="true">
+            <circle cx="122" cy="122" r="108" fill="none" stroke="var(--surface-alt)" stroke-width="8"/>
+            <circle id="progressRing" cx="122" cy="122" r="108" fill="none" stroke="var(--maroon)" stroke-width="8" stroke-linecap="round" stroke-dasharray="678.58" stroke-dashoffset="0"/>
+          </svg>
+          <div class="dial-center">
+            <div class="phase-label" id="phaseLabel">좌선 준비</div>
+            <div class="time-display" id="timeDisplay">20:00</div>
+            <div class="time-sub" id="timeSub">귀의·발심 후 조용히 시작하세요</div>
+          </div>
+        </div>
+
+        <div class="dur-grid" role="group" aria-label="명상 시간 선택" data-i18n-aria="timer.dur.aria">
+          <button type="button" class="dur-btn" data-min="5" data-i18n="timer.dur.5">5분</button>
+          <button type="button" class="dur-btn" data-min="10" data-i18n="timer.dur.10">10분</button>
+          <button type="button" class="dur-btn" data-min="15" data-i18n="timer.dur.15">15분</button>
+          <button type="button" class="dur-btn active" data-min="20" data-i18n="timer.dur.20">20분</button>
+          <button type="button" class="dur-btn" data-min="30" data-i18n="timer.dur.30">30분</button>
+          <button type="button" class="dur-btn" data-min="45" data-i18n="timer.dur.45">45분</button>
+          <button type="button" class="dur-btn" data-min="60" data-i18n="timer.dur.60">60분</button>
+          <button type="button" class="dur-btn" data-min="90" data-i18n="timer.dur.90">90분</button>
+          <button type="button" class="dur-btn" data-min="120" data-i18n="timer.dur.120">120분</button>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn-primary" id="startBtn">좌선 시작</button>
+          <button type="button" class="btn-secondary" id="resetBtn" data-i18n="timer.reset">초기화</button>
+        </div>
+
+        <div class="opts-grid">
+          <div class="opt-box">
+            <label for="intervalSel" data-i18n="timer.interval.label">중간 타종 (싱잉볼)</label>
+            <select id="intervalSel">
+              <option value="0" data-i18n="timer.interval.0">없음</option>
+              <option value="1" data-i18n="timer.interval.1">1분마다 (테스트용)</option>
+              <option value="5" data-i18n="timer.interval.5">5분마다</option>
+              <option value="10" data-i18n="timer.interval.10">10분마다</option>
+              <option value="15" data-i18n="timer.interval.15">15분마다</option>
+              <option value="30" data-i18n="timer.interval.30">30분마다</option>
+            </select>
+          </div>
+          <div class="opt-box">
+            <label for="prepSel" data-i18n="timer.prep.label">입정 준비 시간</label>
+            <select id="prepSel">
+              <option value="0" selected data-i18n="timer.prep.0">바로 시작 (권장)</option>
+              <option value="10" data-i18n="timer.prep.10">10초 호흡 정리</option>
+              <option value="30" data-i18n="timer.prep.30">30초 발심·자세 점검</option>
+            </select>
+          </div>
+        </div>
+        <div style="width:100%;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="bellStatus" style="font-size:14.5px;color:var(--ink-soft);">타종: 시작 3타 · 중간 1타 · 종료 3타</span>
+          <button type="button" class="toggle-chip" id="testBellBtn" data-i18n="timer.preview">싱잉볼 미리듣기</button>
+        </div>
+
+        <div class="dim-row">
+          <div class="dim-row-label" data-i18n="dim.label">실참 중 화면 밝기</div>
+          <div class="dim-opts" role="group" aria-label="실참 중 화면 밝기 선택" data-i18n-aria="dim.aria">
+            <button type="button" class="dim-opt" data-dim="100" data-i18n="dim.100" aria-pressed="false">기본 (100%)</button>
+            <button type="button" class="dim-opt" data-dim="60" data-i18n="dim.60" aria-pressed="false">조금 어둡게 (60%)</button>
+            <button type="button" class="dim-opt active" data-dim="30" data-i18n="dim.30" aria-pressed="true">어둡게 (30%)</button>
+            <button type="button" class="dim-opt" data-dim="12" data-i18n="dim.12" aria-pressed="false">최소 밝기 (12%)</button>
+          </div>
+          <div class="dim-hint" data-i18n="dim.hint">실참 중 화면을 한 번 탭하면 5초 동안 밝게 보입니다.</div>
+        </div>
+        <div class="practice-status">
+          <span class="ps-item" id="wakeItem"><span class="ps-dot" id="wakeDot" aria-hidden="true"></span><span id="wakeBadge">실참 중 화면 켜짐 유지</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="breath-box">
+        <div class="breath-info">
+          <h3 data-i18n="timer.breath.title">수식관 호흡 세기 (1~10)</h3>
+          <p data-i18n="timer.breath.desc">『구사론』 지침처럼 들숨·날숨의 자성을 착란 없이 세어 보세요. 놓치면 다시 1로 돌아옵니다.</p>
+        </div>
+        <div class="breath-tap">
+          <button type="button" class="breath-circle" id="breathBtn" aria-label="호흡 세기" data-i18n-aria="timer.breath.aria">
+            <strong id="breathNum">1</strong>
+            <span data-i18n="timer.breath.tap">탭 +1</span>
+          </button>
+          <button type="button" class="breath-reset" id="breathReset" data-i18n="timer.breath.reset">1로</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong style="font-family:'Pretendard',sans-serif;font-weight:700;font-size:18px;" data-i18n="timer.posture.title">실참 전 자세 확인</strong>
+          <div style="font-size:15.5px;color:var(--ink-muted);" id="postureMiniStatus">비로자나 7지좌법 0 / 7 점검됨</div>
+        </div>
+        <button type="button" class="toggle-chip" id="goPostureBtn" data-i18n="timer.posture.open">7지좌법 열기</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 16px;background:var(--bg);border-color:var(--border);">
+      <div style="border-left:2px solid var(--border-strong);padding-left:12px;">
+        <p class="quote-text" style="margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-muted);word-break:keep-all;" data-i18n="timer.quote.text">마음이 지치면 다시 휴식을 취한 뒤 [삼매에] 들어가야 한다.<br>이와 같은 차례로 한 정시(약 24분)나, 반 좌선이나, 한 좌선이나, [자신이] 감당할 수 있는 만큼 그 시간 동안 머물러야 한다.</p>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--ink-soft);" data-i18n="timer.quote.src">— 『수습차제(修習次第)』 하편 中</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VAIROCANA 7-POINT POSTURE -->
+  <section class="panel" id="panel-posture">
+    <div class="card">
+      <h2 data-i18n="posture.title">비로자나 7지좌법</h2>
+      <p class="lead" data-i18n="posture.lead"><span style="color:var(--brass);">རྣམ་སྣང་ཆོས་བདུན།</span> · 싸마타 실참 전 일곱 가지를 차례로 점검하며 몸과 호흡을 안립합니다. 각 항목을 눌러 체크하세요.</p>
+      <div class="posture-progress">
+        <span id="postureCount">0 / 7 완료</span>
+        <button type="button" class="toggle-chip" id="postureClearBtn" data-i18n="posture.clear">체크 비우기</button>
+      </div>
+      <ul class="posture-list" id="postureList"></ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%;" id="startFromPostureBtn" data-i18n="posture.startBtn">자세 확인 마치고 타이머로 이동</button>
+  </section>
+
+  <!-- TAB: OBJECT OF CONCENTRATION (소연경) -->
+  <section class="panel" id="panel-object">
+    <div class="card">
+      <div class="thangka-wrap">
+        <h2 style="margin:0 0 2px;font-size:17px;font-weight:700;text-align:center;color:var(--ink);" data-i18n="object.title">소연경 <span style="font-weight:500;font-size:14.5px;color:var(--ink-muted);">(명상의 대상)</span></h2>
+        <img src="images/shakyamuni-thangka.jpg" alt="‘석가모니불 티베트 탱화’ Serdrak Ling(金岩佛學禪院)" data-i18n-alt="object.imgAlt" class="thangka-img" id="thangkaImg">
+        <p class="thangka-caption" style="line-height:1.45;" data-i18n="object.caption">‘석가모니불 티베트 탱화’<br><span style="font-weight:500;font-size:15px;color:var(--ink-muted);">Serdrak Ling(金岩佛學禪院)</span></p>
+        <p class="thangka-note" data-i18n="object.note">탱화를 누르면 어두운 화면에서 크게 보실 수 있습니다.<br>부처님의 형태와 색깔이 또렷해지도록 고요히 바라보세요.</p>
+        <div style="display:flex;gap:8px;width:100%;max-width:340px;margin-top:4px;">
+          <button type="button" class="btn-secondary" id="openThangkaBtn" data-i18n="object.open">전체화면 보기</button>
+          <button type="button" class="btn-primary" id="timerFromThangkaBtn" data-i18n="object.toTimer">타이머로 이동</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GUIDE PDF CONTENT -->
+  <section class="panel" id="panel-guide">
+    <div class="guide-tools">
+      <button type="button" class="toggle-chip active" id="toggleTib" data-i18n="guide.toggleTib">티베트어 표시</button>
+      <button type="button" class="toggle-chip active" id="togglePhon" data-i18n="guide.togglePhon">한글 독음 표시</button>
+    </div>
+
+    <details class="chap" open>
+      <summary data-i18n="guide.ch.1">1. 귀의와 발심</summary>
+      <div class="chap-body">
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.1">『수습차제(修習次第)』 상편 中</div>
+          <div class="verse-tib">དེ་བས་ན་དད་པ་ལ་སོགས་པ་ནི་ལེ་ལོ་སྤང་བའི་ཕྱིར་བསྒོམ་མོ། །</div>
+          <div class="verse-ko" data-i18n="guide.ko.1">그러므로 신심 등은 해태(懈怠)를 제거하기 위해 수습한다.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chap">
+      <summary data-i18n="guide.ch.2">2. 명상(싸마타)의 의미와 필요성</summary>
+      <div class="chap-body">
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.2">『입보리행론(入菩提行論)』 제8품(선정품, 禪定品) 계송 4</div>
+          <div class="verse-tib">ཞི་གནས་རབ་ཏུ་ལྡན་པའི་ལྷག་མཐོང་གིས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.1">시네 랍뚜 댄빼 학통 기</div>
+          <div class="verse-ko" data-i18n="guide.ko.2">지(止, 싸마타)를 온전하게 갖춘 관(위빠사나)에 의해</div>
+          <div class="verse-tib" style="margin-top:10px;">ཉོན་མོངས་རྣམ་པར་འཇོམས་པར་ཤེས་བྱས་ནས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.2">뇬몽 남빠르 쫌빠르 셰계 네</div>
+          <div class="verse-ko" data-i18n="guide.ko.3">번뇌를 완전히 멸한다는 것을 알고서</div>
+          <div class="verse-tib" style="margin-top:10px;">ཐོག་མར་ཞི་གནས་བཙལ་བྱ་དེ་ཡང་ནི། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.3">톡마르 시네 쨜쟈 데양 니</div>
+          <div class="verse-ko" data-i18n="guide.ko.4">가장 먼저 지(싸마타)를 추구해야 하리니, 이와 더불어</div>
+          <div class="verse-tib" style="margin-top:10px;">འཇིག་རྟེན་ཆགས་པ་མེད་ལ་མངོན་དགའ་འགྲུབ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.4">직뗀 착빠 멜라 온가 둡</div>
+          <div class="verse-ko" data-i18n="guide.ko.5">세간에 대한 집착이 없어야 환희가 성취된다네.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chap">
+      <summary data-i18n="guide.ch.3">3. 명상을 위한 조건</summary>
+      <div class="chap-body">
+        <p style="font-weight:700;margin:10px 0 4px;" data-i18n="guide.sub.1">1) 어리석은 인연과 분리</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.3">『입보리행론』 제8품(선정품) 계송 9</div>
+          <div class="verse-tib">བྱིས་དང་སྐལ་བ་མཉམ་སྤྱོད་ན། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.5">지당 깰와 냠쬠나</div>
+          <div class="verse-ko" data-i18n="guide.ko.6">어리석은 이와 인연을 함께 하면</div>
+          <div class="verse-tib" style="margin-top:10px;">ངེས་པར་ངན་འགྲོར་འགྲོ་འགྱུར་ཏེ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.6">에빠르 앤도르 도규르떼</div>
+          <div class="verse-ko" data-i18n="guide.ko.7">반드시 악도에 떨어지게 되리니</div>
+          <div class="verse-tib" style="margin-top:10px;">སྐལ་མི་མཉམ་པར་ཁྲིད་བྱེད་ན། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.7">깰미 냠빠르 티졔나</div>
+          <div class="verse-ko" data-i18n="guide.ko.8">[성자와는] 인연을 함께 하지 않는 곳으로 이끌거늘</div>
+          <div class="verse-tib" style="margin-top:10px;">བྱིས་པ་བསྟེན་པས་ཅི་ཞིག་བྱ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.8">지빠 뗀빼 찌식쟈</div>
+          <div class="verse-ko" data-i18n="guide.ko.9">어리석은 이를 의지하는 것이 무슨 소용 있겠는가.</div>
+        </div>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.4">『입보리행론』 제8품(선정품) 계송 13</div>
+          <div class="verse-tib">བྱིས་དང་འགྲོགས་ན་བྱིས་པ་ལས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.9">지당 독나 지발래</div>
+          <div class="verse-ko" data-i18n="guide.ko.10">어리석은 이와 어울리면 어리석은 이들에게서</div>
+          <div class="verse-tib" style="margin-top:10px;">བདག་བསྟོད་གཞན་ལ་སྨད་པ་དང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.10">닥뙤 셴라 매빠당</div>
+          <div class="verse-ko" data-i18n="guide.ko.11">자기는 칭찬하고 남에게는 비난하며</div>
+          <div class="verse-tib" style="margin-top:10px;">འཁོར་བར་དགའ་བའི་གཏམ་ལ་སོགས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.11">코르와르 가왜 땀라 쏙</div>
+          <div class="verse-ko" data-i18n="guide.ko.12">윤회를 즐거워하는 잡담 등</div>
+          <div class="verse-tib" style="margin-top:10px;">མི་དགེ་ཅིས་ཀྱང་ངེས་པར་འབྱུང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.12">미게 찌깡 에빠르 즁</div>
+          <div class="verse-ko" data-i18n="guide.ko.13">불선(不善)은 어떻게 해서든 반드시 생겨나네.</div>
+        </div>
+
+        <p style="font-weight:700;margin:14px 0 4px;" data-i18n="guide.sub.2">2) 적정처 확보</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.5">『입보리행론』 제8품(선정품) 계송 25, 26, 27</div>
+          <div class="verse-tib">ནགས་ན་རི་དྭགས་བྱ་རྣམས་དང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.13">낙나 리닥 쟈남당</div>
+          <div class="verse-ko" data-i18n="guide.ko.14">숲속의 사슴과 새들과</div>
+          <div class="verse-tib" style="margin-top:10px;">ཤིང་རྣམས་མི་སྙན་རྗོད་མི་བྱེད། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.14">싱남 미녠 좨미졔</div>
+          <div class="verse-ko" data-i18n="guide.ko.15">나무들은 듣기 싫은 말을 하지 않네.</div>
+          <div class="verse-tib" style="margin-top:10px;">འགྲོགས་ན་བདེ་བ་དེ་དག་དང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.15">독나 데와 데닥당</div>
+          <div class="verse-ko" data-i18n="guide.ko.16">어울리면 안락을 주는 그들과</div>
+          <div class="verse-tib" style="margin-top:10px;">ནམ་ཞིག་ལྷན་ཅིག་བདག་གནས་འགྱུར། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.16">남식 핸찍 닥네규르</div>
+          <div class="verse-ko" data-i18n="guide.ko.17">언젠가는 함께 내가 머물게 되기를.</div>
+        </div>
+        <div class="verse">
+          <div class="verse-tib">ཕུག་གམ་ལྷ་ཁང་སྟོང་པ་འམ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.17">푹감 하캉 똥빠아암</div>
+          <div class="verse-ko" data-i18n="guide.ko.18">동굴이나 빈 절간, 혹은</div>
+          <div class="verse-tib" style="margin-top:10px;">ལྗོན་ཤིང་དྲུང་དུ་གནས་བཅས་ཏེ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.18">죤싱 둥두 네째떼</div>
+          <div class="verse-ko" data-i18n="guide.ko.19">큰 나무 아래 머무르며</div>
+          <div class="verse-tib" style="margin-top:10px;">ནམ་ཞིག་རྒྱབ་ཏུ་མི་བལྟ་ཞིང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.19">남식 걉뚜 미따싱</div>
+          <div class="verse-ko" data-i18n="guide.ko.20">언젠가는 [지난 날을] 뒤돌아 보지 않고</div>
+          <div class="verse-tib" style="margin-top:10px;">ཆགས་པ་མེད་པར་འགྱུར་ཞིག་གུ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.20">착빠 메빠르 규르식구</div>
+          <div class="verse-ko" data-i18n="guide.ko.21">집착 없게 될 수 있을까.</div>
+        </div>
+        <div class="verse">
+          <div class="verse-tib">ས་ཕྱོགས་བདག་གིར་བཟུང་མེད་པ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.21">사촉 닥기르 숭메빠</div>
+          <div class="verse-ko" data-i18n="guide.ko.22">내 소유의 땅으로 취할 바 없는</div>
+          <div class="verse-tib" style="margin-top:10px;">རང་བཞིན་གྱིས་ནི་ཡངས་རྣམས་སུ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.22">랑신 기니 양남쑤</div>
+          <div class="verse-ko" data-i18n="guide.ko.23">본래 그대로 드넓은 곳에서</div>
+          <div class="verse-tib" style="margin-top:10px;">རང་དབང་སྤྱོད་ཅིང་ཆགས་མེད་པར། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.23">랑왕 쬠찡 착메빠르</div>
+          <div class="verse-ko" data-i18n="guide.ko.24">자유롭게 행하고 집착 없이</div>
+          <div class="verse-tib" style="margin-top:10px;">ནམ་ཞིག་བདག་ནི་གནས་པར་འགྱུར། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.24">남식 닥니 네빠르규르</div>
+          <div class="verse-ko" data-i18n="guide.ko.25">언젠가는 내가 머물게 되기를.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chap">
+      <summary data-i18n="guide.ch.4">4. 명상의 도구</summary>
+      <div class="chap-body">
+        <p style="font-weight:700;margin:10px 0 4px;" data-i18n="guide.sub.3">1) 정념(དྲན་པ།, smṛti, 正念)</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.6">『수습차제』 상편 中</div>
+          <div class="verse-tib">དྲན་པ་ནི་དམིགས་པ་བརྗེད་པའི་གཉེན་པོའོ། །</div>
+          <div class="verse-ko" data-i18n="guide.ko.26">정념은 대상을 망각하는 것의 대치법(對治法)이다.</div>
+        </div>
+
+        <p style="font-weight:700;margin:14px 0 4px;" data-i18n="guide.sub.4">2) 정지(ཤེས་བཞིན།, saṃprajanya, 正知)</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.7">『수습차제』 상편 中</div>
+          <div class="verse-tib">ཤེས་བཞིན་ནི་བྱིང་བ་དང་རྒོད་པའི་གཉེན་པོ་སྟེ། དེས་བྱིང་བ་དང་རྒོད་པ་ཡང་དག་པར་རྟོགས་པའི་ཕྱིར་རོ། །</div>
+          <div class="verse-ko" data-i18n="guide.ko.27">정지는 혼침(昏沈)과 도거(掉擧)의 대치법으로, 정지에 의해 혼침과 도거를 바르게 깨닫기 때문이다.</div>
+        </div>
+
+        <p style="font-weight:700;margin:14px 0 4px;" data-i18n="guide.sub.5">1) 정념(正念)에 대한 계송</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.8">『입보리행론』 제5품(정지품, 正知品) 계송 2, 3</div>
+          <div class="verse-tib">སེམས་ཀྱི་གླང་པོ་ཡན་བཏང་བས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.25">쎔끼 랑뽀 앤땅왜</div>
+          <div class="verse-ko" data-i18n="guide.ko.28">마음의 코끼리를 풀어놓으면</div>
+          <div class="verse-tib" style="margin-top:10px;">མནར་མེད་གནོད་པ་བྱེད་པ་ལྟར། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.26">나르메 뇌빠 졔바따르</div>
+          <div class="verse-ko" data-i18n="guide.ko.29">무간지옥의 해를 끼치는 것처럼,</div>
+          <div class="verse-tib" style="margin-top:10px;">གླང་ཆེན་མ་ཐུལ་སྨྱོས་པ་ཡིས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.27">랑첸 마툴 뇨빠이</div>
+          <div class="verse-ko" data-i18n="guide.ko.30">길들여지지 않은 미친 코끼리가</div>
+          <div class="verse-tib" style="margin-top:10px;">འདི་ན་དེ་འདྲའི་གནོད་མི་བྱེད། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.28">디나 데다이 뇌미졔</div>
+          <div class="verse-ko" data-i18n="guide.ko.31">여기서 그와 같은 해를 끼치지는 못하네.</div>
+        </div>
+        <div class="verse">
+          <div class="verse-tib">ཀུན་ནས་དྲན་པའི་ཐག་པ་ཡིས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.29">꾼네 댄빼 탁빠이</div>
+          <div class="verse-ko" data-i18n="guide.ko.32">완전한 정념의 밧줄로</div>
+          <div class="verse-tib" style="margin-top:10px;">སེམས་ཀྱི་གླང་པོ་དམ་བཏགས་ན། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.30">쎔끼 랑뽀 담딱나</div>
+          <div class="verse-ko" data-i18n="guide.ko.33">마음의 코끼리를 단단히 매어두면</div>
+          <div class="verse-tib" style="margin-top:10px;">འཇིགས་པ་ཐམས་ཅད་མེད་འགྱུར་ཞིང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.31">직빠 탐째 메규르싱</div>
+          <div class="verse-ko" data-i18n="guide.ko.34">일체의 두려움은 사라지고</div>
+          <div class="verse-tib" style="margin-top:10px;">དགེ་བ་ཐམས་ཅད་ལག་ཏུ་འོང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.32">게와 탐째 락뚜 옹</div>
+          <div class="verse-ko" data-i18n="guide.ko.35">일체의 선업이 손안에 들어오리라.</div>
+        </div>
+
+        <p style="font-weight:700;margin:14px 0 4px;" data-i18n="guide.sub.6">2) 정지(正知)에 대한 계송</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.9">『입보리행론』 제5품(정지품) 계송 16</div>
+          <div class="verse-tib">བཟླས་བརྗོད་དང་ནི་དཀའ་ཐུབ་ཀུན། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.33">데좨 당니 까툽꾼</div>
+          <div class="verse-ko" data-i18n="guide.ko.36">염송과 온갖 고행을</div>
+          <div class="verse-tib" style="margin-top:10px;">ཡུན་རིང་དུས་སུ་སྤྱད་བྱས་ཀྱང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.34">윤링 뒤수 째졔뀽</div>
+          <div class="verse-ko" data-i18n="guide.ko.37">오랜 시간 행했을지라도</div>
+          <div class="verse-tib" style="margin-top:10px;">སེམས་གཞན་གཡེངས་པས་བྱས་པ་ནི། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.35">쎔셴 앵빼 졔빠니</div>
+          <div class="verse-ko" data-i18n="guide.ko.38">마음이 다른 곳에서 산란하여 행한 것은</div>
+          <div class="verse-tib" style="margin-top:10px;">དེ་ཉིད་རིག་པས་དོན་མེད་གསུངས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.36">데니 릭빼 돈메쑹</div>
+          <div class="verse-ko" data-i18n="guide.ko.39">진여를 깨달은 분(부처님)께서 의미없다고 설하셨네.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.10">『입보리행론』 제5품(정지품) 계송 23</div>
+          <div class="verse-tib">སེམས་བསྲུང་འདོད་པ་རྣམས་ལ་ནི། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.37">쎔쑹 되빠 남라니</div>
+          <div class="verse-ko" data-i18n="guide.ko.40">마음을 수호하고자 하는 이들에게</div>
+          <div class="verse-tib" style="margin-top:10px;">དྲན་པ་དང་ནི་ཤེས་བཞིན་དག །</div>
+          <div class="verse-phon" data-i18n="guide.phon.38">댄빠 당니 셰신닥</div>
+          <div class="verse-ko" data-i18n="guide.ko.41">“정념(正念)과 정지(正知)를</div>
+          <div class="verse-tib" style="margin-top:10px;">ཐམས་ཅད་འབད་པས་སྲུངས་ཤིག་ཅེས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.39">탐째 배빼 쑹식째</div>
+          <div class="verse-ko" data-i18n="guide.ko.42">모든 노력을 다해서 지키라” 라고</div>
+          <div class="verse-tib" style="margin-top:10px;">བདག་ནི་དེ་ལྟར་ཐལ་མོ་སྦྱར། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.40">닥니 대따르 탤모쟈르</div>
+          <div class="verse-ko" data-i18n="guide.ko.43">나는 이와 같이 두 손 모아 청하노라.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.11">『입보리행론』 제5품(정지품) 계송 25, 26, 27, 28, 29, 30</div>
+          <div class="verse-tib">ཤེས་བཞིན་མེད་པའི་སེམས་ལྡན་པའི། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.41">셰신 메빼 쎔댄빼</div>
+          <div class="verse-ko" data-i18n="guide.ko.44">정지 없는 마음을 지닌 수행자가</div>
+          <div class="verse-tib" style="margin-top:10px;">ཐོས་དང་བསམ་དང་སྒོམ་པ་ཡང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.42">퇴당 쌈당 곰빠양</div>
+          <div class="verse-ko" data-i18n="guide.ko.45">문(聞)과 사(思)와 수(修)를 닦을지라도</div>
+          <div class="verse-tib" style="margin-top:10px;">ཀློ་རྡོལ་བུམ་པའི་ཆུ་བཞིན་དུ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.43">로돌 붐빼 츄신두</div>
+          <div class="verse-ko" data-i18n="guide.ko.46">구멍난 물병의 물처럼</div>
+          <div class="verse-tib" style="margin-top:10px;">དྲན་པ་ལ་ནི་དེ་མི་གནས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.44">댄빠 라니 데미네</div>
+          <div class="verse-ko" data-i18n="guide.ko.47">마음이 정념에 머물지 않네.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-tib">ཐོས་ལྡན་དད་པ་ཅན་དང་ནི། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.45">퇴댄 대빠 짼당니</div>
+          <div class="verse-ko" data-i18n="guide.ko.48">배움을 갖추고 신심이 있으며</div>
+          <div class="verse-tib" style="margin-top:10px;">བརྩོན་པ་ལྷུར་ལེན་དུ་མ་ཡང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.46">쫀빠 후르렌 두마양</div>
+          <div class="verse-ko" data-i18n="guide.ko.49">정진을 힘써 행하는 많은 이들도</div>
+          <div class="verse-tib" style="margin-top:10px;">ཤེས་བཞིན་མེད་པའི་སྐྱོན་ཆགས་པས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.47">셰신 메빼 꼰착빼</div>
+          <div class="verse-ko" data-i18n="guide.ko.50">정지 없는 허물로 인하여</div>
+          <div class="verse-tib" style="margin-top:10px;">ལྟུང་བའི་རྙོག་དང་བཅས་པར་འགྱུར། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.48">뚱왜 뇩당 째빠르규르</div>
+          <div class="verse-ko" data-i18n="guide.ko.51">타락의 혼탁함을 갖게 되네.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-tib">ཤེས་བཞིན་མེད་པའི་ཆོམ་རྐུན་དག །</div>
+          <div class="verse-phon" data-i18n="guide.phon.49">셰신 메빼 춈꾼닥</div>
+          <div class="verse-ko" data-i18n="guide.ko.52">무정지(無正知)의 도둑들은</div>
+          <div class="verse-tib" style="margin-top:10px;">དྲན་པ་ཉམས་པའི་རྗེས་འབྲང་བས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.50">댄빠 냠빼 졔당왜</div>
+          <div class="verse-ko" data-i18n="guide.ko.53">정념이 약해지는 것에 뒤따라오기에</div>
+          <div class="verse-tib" style="margin-top:10px;">བསོད་ནམས་དག་ནི་ཉེར་བསགས་ཀྱང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.51">쏘남 닥니 네르 싹뀽</div>
+          <div class="verse-ko" data-i18n="guide.ko.54">많은 복덕을 쌓았을지라도</div>
+          <div class="verse-tib" style="margin-top:10px;">རྐུན་པོས་འཕྲོགས་བཞིན་ངན་འགྲོར་འགྲོ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.52">꾼뿨 톡신 앤도르도</div>
+          <div class="verse-ko" data-i18n="guide.ko.55">도둑에게 빼앗기듯 악도에 떨어지네.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-tib">ཉོན་མོངས་ཆོམ་རྐུན་ཚོགས་འདི་ནི། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.53">뇬몽 춈꾼 촉디니</div>
+          <div class="verse-ko" data-i18n="guide.ko.56">번뇌라는 이 도적떼는</div>
+          <div class="verse-tib" style="margin-top:10px;">གླགས་སྐབས་འཚོལ་བར་བྱེད་པ་སྟེ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.54">락깝 촐와르 졔빠떼</div>
+          <div class="verse-ko" data-i18n="guide.ko.57">빈틈을 노리는데</div>
+          <div class="verse-tib" style="margin-top:10px;">གླགས་རྙེད་གྱུར་ནས་དགེ་འཕྲོག་ཅིང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.55">락녜 규르네 게톡찡</div>
+          <div class="verse-ko" data-i18n="guide.ko.58">그 틈을 찾고서 선업을 훔치고</div>
+          <div class="verse-tib" style="margin-top:10px;">བདེ་འགྲོའི་སྲོག་ཀྱང་འཇོམས་པར་བྱེད། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.56">데도이 쏙뀽 좀빠르졔</div>
+          <div class="verse-ko" data-i18n="guide.ko.59">선취(善趣)의 생명마저 파괴시키네.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-tib">དེ་བས་དྲན་པ་ཡིད་སྒོ་ནས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.57">데왜 댄빠 이고네</div>
+          <div class="verse-ko" data-i18n="guide.ko.60">그러므로 정념이 마음의 문에서</div>
+          <div class="verse-tib" style="margin-top:10px;">གུད་དུ་ནམ་ཡང་མི་གཏང་ངོ་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.58">궁두 남양 이땅오</div>
+          <div class="verse-ko" data-i18n="guide.ko.61">결코 떠나지 않게 해야 하리라.</div>
+          <div class="verse-tib" style="margin-top:10px;">སོང་ནའང་ངན་འགྲོའི་གནོད་པ་དག །</div>
+          <div class="verse-phon" data-i18n="guide.phon.59">쏭나앙 앤도이 뇌빠닥</div>
+          <div class="verse-ko" data-i18n="guide.ko.62">놓치더라도 악도의 해로움을</div>
+          <div class="verse-tib" style="margin-top:10px;">དྲན་པར་བྱས་ཏེ་ཉེ་བར་བཞག །</div>
+          <div class="verse-phon" data-i18n="guide.phon.60">댄빠르 졔떼 네와르 샥</div>
+          <div class="verse-ko" data-i18n="guide.ko.63">상기하여 [정념에] 근주(近住)해야 하리라.</div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-tib">བླ་མ་དང་ནི་འགྲོགས་པ་ལས། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.61">라마 당니 독빠래</div>
+          <div class="verse-ko" data-i18n="guide.ko.64">스승과 함께 하거나</div>
+          <div class="verse-tib" style="margin-top:10px;">མཁན་པོས་རྗེས་སུ་བསྟན་པ་དང་། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.62">켄뿨 졔쑤 땐빠당</div>
+          <div class="verse-ko" data-i18n="guide.ko.65">전교사(傳教師)의 가르침을 따르고</div>
+          <div class="verse-tib" style="margin-top:10px;">འཇིགས་པས་སྐལ་ལྡན་གུས་བྱེད་ལ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.63">직빼 깰댄 귀졔라</div>
+          <div class="verse-ko" data-i18n="guide.ko.66">경외의 두려움으로 공경하는 선연이 있는 자에게</div>
+          <div class="verse-tib" style="margin-top:10px;">དྲན་པ་བདེ་བླག་ཉིད་དུ་སྐྱེ། །</div>
+          <div class="verse-phon" data-i18n="guide.phon.64">댄빠 대락 니두께</div>
+          <div class="verse-ko" data-i18n="guide.ko.67">정념이 쉽게 생겨나리라.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chap">
+      <summary data-i18n="guide.ch.5">5. 명상의 실제 적용</summary>
+      <div class="chap-body">
+        <p style="font-weight:700;margin:10px 0 4px;" data-i18n="guide.sub.3">1) 정념(དྲན་པ།, smṛti, 正念)</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.12">『수습차제』 중편 中</div>
+          <div class="verse-tib">དམིགས་པ་ཤིན་ཏུ་གསལ་བར་བསྒོམ་པར་བྱ་བ་ནི་གཙོ་ཆེར་སྤྱི་ལ་བསྒོམ་པའི་དུས་ན་ཡོད་དོ་སྙམ་པ་དང་། གནག་ཡོ་རེ་བ་ཙམ་དང་། རབ་རིབ་ཙམ་དུ་བསྒོམ་པ་མ་ཡིན་ཏེ། དབྱིབས་དང་ཁ་དོག་གི་མཚན་ཉིད་ཤིན་ཏུ་གསལ་བར་བསྒོམས་པའི་སྟོབས་ཀྱིས་ཕྱིས་དམིགས་པར་བྱ་བ་ཤིན་ཏུ་གསལ་བར་འགྱུར་ཏེ། དེ་བས་ན་དམིགས་པ་ཤིན་ཏུ་གསལ་བར་བསྒོམ་པར་བྱའོ། །</div>
+          <div class="verse-ko" data-i18n="guide.ko.68">관상의 대상(所緣)을 ‘지극히 명료하게 수습’해야 한다는 것은, 대체로 일반적인 수습을 할 때 [거기에 대상이] 존재한다고 생각하는 것과, 거무스름하고 희미한 정도로 [대상을] 수습한다는 것이 아니다.<br>그것은 소연의 형태와 색깔의 특징(性相)을 명료하게 수습한 힘에 의해서, 그 이후에 관상하려는 대상이 매우 또렷해지는 것이다.<br>그러므로 관상의 대상을 ‘지극히 명료하게 수습’해야 한다.</div>
+        </div>
+
+        <p style="font-weight:700;margin:14px 0 4px;" data-i18n="guide.sub.4">2) 정지(ཤེས་བཞིན།, saṃprajanya, 正知)</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.13">『수습차제』 중편 中</div>
+          <div class="verse-tib">བྱིང་རྒོད་ཀྱི་དབང་དུ་གཏང་བར་བྱ་བ་མ་ཡིན་པ་ནི་དམིགས་པ་ཤིན་ཏུ་གསལ་བར་བསྒོམ་པའི་དུས་ན་བྱིང་རྒོད་གཉིས་ཀྱི་དབང་དུ་བཏང་ནས་བསྒོམ་པ་མ་ཡིན་གྱི། དེ་བས་ན་བྱིང་ན་གཟེངས་བསྟོད་ཅིང་རྒོད་ན་བླན་པར་བྱའོ། །</div>
+          <div class="verse-ko" data-i18n="guide.ko.69">혼침과 도거의 지배를 받지 않아야 한다는 것은, 관상의 대상(所緣)을 지극히 명료하게 수습할 때 이 두 가지의 지배를 받고서 수행해서는 안 된다는 것이다.<br>그러므로 <strong>[마음이] 가라앉으면 고양시키고, [마음이] 들뜨면 잡아내려야 한다.</strong></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chap">
+      <summary data-i18n="guide.ch.6">6. 명상의 실참 단계</summary>
+      <div class="chap-body">
+        <p style="font-weight:700;margin:10px 0 4px;" data-i18n="guide.sub.7">1) 수식관(གྲངས་པ།, 數息觀)</p>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.14">『아비달마구사론(阿毘達磨俱舍論)』 제6장 현성품(賢聖品), 계송 12</div>
+          <div class="verse-tib">དབུགས་རྔུབ་དབུགས་འབྱུང་དྲན་པ་ནི། །<br>ཤེས་རབ་ས་ལྔ་སྤྱོད་ཡུལ་རླུང་། །<br>འདོད་རྟེན་ཕྱི་བའི་མ་ཡིན་ནི། །<br>བགྲང་ལ་སོགས་པ་རྣམ་པ་དྲུག །</div>
+          <div class="verse-ko" data-i18n="guide.ko.70">숨을 들이쉬고 내쉬는 것을 염(念)하는 것(出入息念)은,<br>[자성은] 지혜이고, [의지처는] 오지(五地)이며, [대상은] 바람(호흡)이다.<br>욕계에 의지하며 외도에게는 없는 이것은,<br>수식관 등 여섯 가지이다.</div>
+        </div>
+        <div class="verse">
+          <div class="verse-src" data-i18n="guide.src.15">『구사론석 침죄(མཆིམས་མཛོད)』 제6장 현성품(賢聖品), 계송 12 주석</div>
+          <div class="verse-tib">དེ་ལ་གྲངས་པ་ནི་དབུགས་རྔུབ་པ་དང་། དབྱུང་བ་རྣམས་ལ་སེམས་གཏོད་དེ། དེ་དག་གི་རང་བཞིན་ཁོ་ན་ལ་མ་འཁྲུལ་བར་དྲན་པས་བགྲང་བར་བྱའོ། །</div>
+          <div class="verse-ko" data-i18n="guide.ko.71">그 중에서 수식관은, 숨을 들이쉬는 것과 내쉬는 것들에 마음을 고정하는 것이니, 오직 그것들의 자성을 착란 없이 정념(正念)으로 세어야 한다.</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 4: PRACTICE LOG -->
+  <section class="panel" id="panel-log">
+    <div class="card">
+      <h2 data-i18n="log.title">수행 기록</h2>
+      <p class="lead" data-i18n="log.lead">실참이 끝나면 자동으로 기록 창이 열리며, 혼침·도거 상태를 가볍게 남겨 수행의 흐름을 살필 수 있습니다.</p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num" id="statCount">0</div>
+          <div class="stat-lbl" data-i18n="log.stat.count">누적 좌선(회)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statMins">0</div>
+          <div class="stat-lbl" data-i18n="log.stat.mins">총 시간(분)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statAvg">0</div>
+          <div class="stat-lbl" data-i18n="log.stat.avg">평균 시간(분)</div>
+        </div>
+      </div>
+      <button type="button" class="toggle-chip" style="width:100%;" id="manualLogBtn" data-i18n="log.manual">수기 기록 추가하기</button>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:18.5px;margin-bottom:10px;" data-i18n="log.recent">최근 기록</h2>
+      <ul class="log-list" id="logList"></ul>
+    </div>
+  </section>
+
+  <p class="foot-note" data-i18n="common.foot">모든 수행 기록과 설정은 기기 안에 안전하게 저장됩니다.</p>
+</div>
+
+<div class="dim-overlay" id="dimOverlay" aria-hidden="true"></div>
+
+<div class="thangka-modal" id="thangkaModal" role="dialog" aria-modal="true" aria-label="‘석가모니불 티베트 탱화’ Serdrak Ling(金岩佛學禪院) 전체화면" data-i18n-aria="object.modalAria">
+  <img src="images/shakyamuni-thangka.jpg" alt="‘석가모니불 티베트 탱화’ Serdrak Ling(金岩佛學禪院)" data-i18n-alt="object.imgAlt">
+  <div class="tm-cap" data-i18n="object.modalCap">‘석가모니불 티베트 탱화’ &nbsp;Serdrak Ling(金岩佛學禪院)</div>
+  <button type="button" class="tm-close" id="closeThangkaBtn" data-i18n="object.close">닫기</button>
+</div>
+
+
+<!-- Settings / Language Sheet -->
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <h3 id="settingsTitle" data-i18n="settings.title">설정</h3>
+    <p data-i18n="settings.desc">언어를 선택하세요. 선택 즉시 앱 전체에 적용됩니다.</p>
+    <div class="lang-options" role="radiogroup" aria-label="언어 선택" data-i18n-aria="settings.groupAria">
+      <button type="button" class="lang-opt" data-lang-choice="auto" role="radio" aria-checked="false">
+        <span id="langAutoLabel">기기 언어 따라가기</span>
+        <span class="lang-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="lang-opt" data-lang-choice="ko" role="radio" aria-checked="false">
+        <span data-i18n="lang.ko">한국어</span>
+        <span class="lang-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="lang-opt" data-lang-choice="en" role="radio" aria-checked="false">
+        <span data-i18n="lang.en">English</span>
+        <span class="lang-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="lang-opt" data-lang-choice="ja" role="radio" aria-checked="false">
+        <span data-i18n="lang.ja">日本語</span>
+        <span class="lang-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+    <div class="settings-links">
+      <div class="settings-links-title" data-i18n="settings.contactTitle">선원 안내 · 문의</div>
+      <a class="settings-link" href="https://blog.naver.com/serdrak" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="link.blog">선원 블로그 방문</span>
+        <small>blog.naver.com/serdrak</small>
+      </a>
+      <div class="settings-email-box">
+        <a class="settings-link" href="mailto:svatantrika0816@gmail.com">
+          <span data-i18n="link.email">선원장 메일</span>
+          <small>→</small>
+        </a>
+        <div class="settings-email-addr">svatantrika0816@gmail.com</div>
+      </div>
+    </div>
+    <div class="settings-notes">
+      <div class="settings-note" data-i18n="settings.note.wake">실참 중에는 화면이 저절로 꺼지지 않도록 유지합니다. (지원되는 브라우저에서만 동작)</div>
+      <div class="settings-note" data-i18n="settings.note.dim">웹 브라우저 특성상 화면 어두움은 다크 필터로 동작합니다.</div>
+    </div>
+    <button type="button" class="btn-secondary" id="settingsCloseBtn" style="width:100%;margin-top:14px;" data-i18n="settings.close">닫기</button>
+  </div>
+</div>
+
+<audio id="sessionAudio" src="audio/bowl-3.mp3" preload="auto" playsinline></audio>
+
+<!-- Completion / Manual Log Modal -->
+<div class="modal-backdrop" id="logModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle" data-i18n="modal.title">회향 · 실참 점검</h3>
+    <p id="modalDesc">오늘 좌선에서 마음의 상태는 어떠했나요?</p>
+    <div style="margin-bottom:8px;">
+      <label for="modalMin" style="font-size:15.5px;font-weight:600;color:var(--ink-muted);" data-i18n="modal.minLabel">수행 시간 (분)</label>
+      <input id="modalMin" type="number" min="1" max="300" value="20" style="width:100%;min-height:42px;margin-top:4px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--ink);font-size:18px;padding:0 12px;font-family:inherit;">
+    </div>
+    <div style="font-size:15.5px;font-weight:600;color:var(--ink-muted);" data-i18n="modal.stateLabel">정지(正知) 점검</div>
+    <div class="state-picks">
+      <button type="button" class="state-btn active" data-state="명료·평온" data-i18n="state.calm">명료·평온</button>
+      <button type="button" class="state-btn" data-state="혼침(가라앉음)" data-i18n="state.dull">혼침</button>
+      <button type="button" class="state-btn" data-state="도거(들뜸)" data-i18n="state.excite">도거</button>
+    </div>
+    <textarea class="memo" id="modalMemo" placeholder="호흡, 소연의 명료함, 떠오른 알아차림을 짧게 적어 보세요." data-i18n-placeholder="modal.memoPlaceholder"></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button type="button" class="btn-secondary" id="modalCloseBtn" data-i18n="modal.close">닫기</button>
+      <button type="button" class="btn-primary" id="modalSaveBtn" data-i18n="modal.save">기록 저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const RING_LEN = 2 * Math.PI * 108; // 678.584
+
+const I18N = {"ko": {"settings.aria": "설정", "ui.title": "불교 명상 곰 <span style=\"font-size:19px;font-weight:400;color:var(--brass);\">(སྒོམ།)</span>", "ui.sub": "금암불학선원(쎄르닥링) 명상 지침서 1 기반의 명상 앱<br>— 명상의 기본, 수식관 실참 —", "tab.timer": "타이머", "tab.posture": "7지좌법", "tab.object": "소연경", "tab.guide": "지침서", "tab.log": "기록", "ui.nav.aria": "명상 메뉴", "timer.dur.aria": "명상 시간 선택", "timer.dur.5": "5분", "timer.dur.10": "10분", "timer.dur.15": "15분", "timer.dur.20": "20분", "timer.dur.30": "30분", "timer.dur.45": "45분", "timer.dur.60": "60분", "timer.dur.90": "90분", "timer.dur.120": "120분", "timer.reset": "초기화", "timer.interval.label": "중간 타종 (싱잉볼)", "timer.interval.0": "없음", "timer.interval.1": "1분마다 (테스트용)", "timer.interval.5": "5분마다", "timer.interval.10": "10분마다", "timer.interval.15": "15분마다", "timer.interval.30": "30분마다", "timer.prep.label": "입정 준비 시간", "timer.prep.0": "바로 시작 (권장)", "timer.prep.10": "10초 호흡 정리", "timer.prep.30": "30초 발심·자세 점검", "timer.preview": "싱잉볼 미리듣기", "timer.breath.title": "수식관 호흡 세기 (1~10)", "timer.breath.desc": "『구사론』 지침처럼 들숨·날숨의 자성을 착란 없이 세어 보세요. 놓치면 다시 1로 돌아옵니다.", "timer.breath.aria": "호흡 세기", "timer.breath.tap": "탭 +1", "timer.breath.reset": "1로", "timer.posture.title": "실참 전 자세 확인", "timer.posture.open": "7지좌법 열기", "timer.quote.text": "마음이 지치면 다시 휴식을 취한 뒤 [삼매에] 들어가야 한다.<br>이와 같은 차례로 한 정시(약 24분)나, 반 좌선이나, 한 좌선이나, [자신이] 감당할 수 있는 만큼 그 시간 동안 머물러야 한다.", "timer.quote.src": "— 『수습차제(修習次第)』 하편 中", "posture.title": "비로자나 7지좌법", "posture.lead": "<span style=\"color:var(--brass);\">རྣམ་སྣང་ཆོས་བདུན།</span> · 싸마타 실참 전 일곱 가지를 차례로 점검하며 몸과 호흡을 안립합니다. 각 항목을 눌러 체크하세요.", "posture.clear": "체크 비우기", "posture.startBtn": "자세 확인 마치고 타이머로 이동", "object.title": "소연경 <span style=\"font-weight:500;font-size:14.5px;color:var(--ink-muted);\">(명상의 대상)</span>", "object.imgAlt": "‘석가모니불 티베트 탱화’ Serdrak Ling(金岩佛學禪院)", "object.caption": "‘석가모니불 티베트 탱화’<br><span style=\"font-weight:500;font-size:15px;color:var(--ink-muted);\">Serdrak Ling(金岩佛學禪院)</span>", "object.note": "탱화를 누르면 어두운 화면에서 크게 보실 수 있습니다.<br>부처님의 형태와 색깔이 또렷해지도록 고요히 바라보세요.", "object.open": "전체화면 보기", "object.toTimer": "타이머로 이동", "object.modalAria": "‘석가모니불 티베트 탱화’ Serdrak Ling(金岩佛學禪院) 전체화면", "object.modalCap": "‘석가모니불 티베트 탱화’ &nbsp;Serdrak Ling(金岩佛學禪院)", "object.close": "닫기", "guide.toggleTib": "티베트어 표시", "guide.togglePhon": "한글 독음 표시", "log.title": "수행 기록", "log.lead": "실참이 끝나면 자동으로 기록 창이 열리며, 혼침·도거 상태를 가볍게 남겨 수행의 흐름을 살필 수 있습니다.", "log.stat.count": "누적 좌선(회)", "log.stat.mins": "총 시간(분)", "log.stat.avg": "평균 시간(분)", "log.manual": "수기 기록 추가하기", "log.recent": "최근 기록", "common.foot": "모든 수행 기록과 설정은 기기 안에 안전하게 저장됩니다.", "modal.title": "회향 · 실참 점검", "modal.minLabel": "수행 시간 (분)", "modal.stateLabel": "정지(正知) 점검", "state.calm": "명료·평온", "state.dull": "혼침", "state.excite": "도거", "modal.memoPlaceholder": "호흡, 소연의 명료함, 떠오른 알아차림을 짧게 적어 보세요.", "modal.close": "닫기", "modal.save": "기록 저장", "settings.title": "설정", "settings.desc": "언어를 선택하세요. 선택 즉시 앱 전체에 적용됩니다.", "settings.close": "닫기", "settings.groupAria": "언어 선택", "settings.contactTitle": "선원 안내 · 문의", "link.blog": "선원 블로그 방문", "link.email": "선원장 메일", "link.copy": "복사", "link.copied": "복사됨", "lang.ko": "한국어", "lang.en": "English", "lang.ja": "日本語", "phase.idle": "좌선 준비", "phase.prep": "입정 준비", "phase.running": "실참 · 수식관", "phase.paused": "일시정지", "sub.idle": "{m}분 실참<br>귀의·발심 후 시작하세요", "sub.prep": "7지좌법 점검<br>깊은 숨을 고르세요", "sub.running": "가라앉으면 고양하고<br>들뜨면 내려놓으세요", "sub.paused": "준비가 되면<br>다시 이어 가세요", "btn.start": "좌선 시작", "btn.pause": "일시정지", "btn.resume": "계속하기", "status.default": "타종: 시작 3타 · 중간 1타 · 종료 3타", "status.end3": "타종: 종료 3타 울림", "status.mid1": "타종: 중간 1타 울림", "status.pre10": "타종: 10초 준비 후 3타 예정", "status.pre30": "타종: 30초 준비 후 3타 예정", "status.start3": "타종: 시작 3타 울림", "status.paused": "일시정지됨", "status.resumeWait": "타종: 이어서 대기 중", "status.preview": "타종: 미리듣기 1타", "status.blockedSuffix": " (자동재생 차단됨)", "posture.count": "{done} / 7 완료", "posture.mini": "비로자나 7지좌법 {done} / 7 점검됨", "posture.1.title": "다리 · 결가부좌 / 반가부좌", "posture.1.desc": "두 발을 허벅지 위에 올리거나, 무리되면 반가부좌·편안한 좌세로 하체를 단단히 안립합니다.", "posture.2.title": "손 · 선정인", "posture.2.desc": "오른손을 왼손 위에 얹고 두 엄지 끝을 가볍게 맞대어 배꼽 아래 단전 앞에 편안히 둡니다.", "posture.3.title": "허리·척추 · 화살처럼 곧게", "posture.3.desc": "과하게 긴장하거나 뒤로 젖히지 않고, 등뼈가 화살대처럼 자연스럽고 곧게 서게 합니다.", "posture.4.title": "어깨 · 균형과 이완", "posture.4.desc": "양쪽 어깨의 높이를 맞추고 자연스럽게 펴서 불필요한 힘을 바닥으로 내려놓습니다.", "posture.5.title": "목·고개 · 갈고리처럼 당김", "posture.5.desc": "턱을 살짝 안으로 당겨 뒷목이 길어지게 하며, 머리가 앞뒤로 치우치지 않게 합니다.", "posture.6.title": "입·혀 · 자연스럽게 다묾", "posture.6.desc": "입술과 치아는 편안히 다물고, 혀끝을 윗니 뒤 입천장에 가볍게 붙여 침과 숨을 고릅니다.", "posture.7.title": "시선 · 코끝 아래 45도", "posture.7.desc": "눈을 살짝 반개하거나 부드럽게 감고, 코끝 방향 아래 허공에 시선을 고요히 둡니다.", "log.empty": "아직 남겨 둔 좌선 기록이 없습니다.", "log.item": "{m}분 좌선", "log.del": "기록 삭제", "modal.desc.default": "오늘 좌선에서 마음의 상태는 어떠했나요?", "modal.desc.complete": "좌선을 원만히 마쳤습니다. 잠시 회향하고 상태를 남겨 보세요.", "modal.desc.manual": "직접 실참한 시간을 기록해 두세요.", "lang.auto": "기기 언어 따라가기", "guide.ch.1": "1. 귀의와 발심", "guide.ch.2": "2. 명상(싸마타)의 의미와 필요성", "guide.ch.3": "3. 명상을 위한 조건", "guide.ch.4": "4. 명상의 도구", "guide.ch.5": "5. 명상의 실제 적용", "guide.ch.6": "6. 명상의 실참 단계", "guide.sub.1": "1) 어리석은 인연과 분리", "guide.sub.2": "2) 적정처 확보", "guide.sub.3": "1) 정념(དྲན་པ།, smṛti, 正念)", "guide.sub.4": "2) 정지(ཤེས་བཞིན།, saṃprajanya, 正知)", "guide.sub.5": "1) 정념(正念)에 대한 계송", "guide.sub.6": "2) 정지(正知)에 대한 계송", "guide.sub.7": "1) 수식관(གྲངས་པ།, 數息觀)", "guide.src.1": "『수습차제(修習次第)』 상편 中", "guide.src.2": "『입보리행론(入菩提行論)』 제8품(선정품, 禪定品) 계송 4", "guide.src.3": "『입보리행론』 제8품(선정품) 계송 9", "guide.src.4": "『입보리행론』 제8품(선정품) 계송 13", "guide.src.5": "『입보리행론』 제8품(선정품) 계송 25, 26, 27", "guide.src.6": "『수습차제』 상편 中", "guide.src.7": "『수습차제』 상편 中", "guide.src.8": "『입보리행론』 제5품(정지품, 正知品) 계송 2, 3", "guide.src.9": "『입보리행론』 제5품(정지품) 계송 16", "guide.src.10": "『입보리행론』 제5품(정지품) 계송 23", "guide.src.11": "『입보리행론』 제5품(정지품) 계송 25, 26, 27, 28, 29, 30", "guide.src.12": "『수습차제』 중편 中", "guide.src.13": "『수습차제』 중편 中", "guide.src.14": "『아비달마구사론(阿毘達磨俱舍論)』 제6장 현성품(賢聖品), 계송 12", "guide.src.15": "『구사론석 침죄(མཆིམས་མཛོད)』 제6장 현성품(賢聖品), 계송 12 주석", "guide.phon.1": "시네 랍뚜 댄빼 학통 기", "guide.phon.2": "뇬몽 남빠르 쫌빠르 셰계 네", "guide.phon.3": "톡마르 시네 쨜쟈 데양 니", "guide.phon.4": "직뗀 착빠 멜라 온가 둡", "guide.phon.5": "지당 깰와 냠쬠나", "guide.phon.6": "에빠르 앤도르 도규르떼", "guide.phon.7": "깰미 냠빠르 티졔나", "guide.phon.8": "지빠 뗀빼 찌식쟈", "guide.phon.9": "지당 독나 지발래", "guide.phon.10": "닥뙤 셴라 매빠당", "guide.phon.11": "코르와르 가왜 땀라 쏙", "guide.phon.12": "미게 찌깡 에빠르 즁", "guide.phon.13": "낙나 리닥 쟈남당", "guide.phon.14": "싱남 미녠 좨미졔", "guide.phon.15": "독나 데와 데닥당", "guide.phon.16": "남식 핸찍 닥네규르", "guide.phon.17": "푹감 하캉 똥빠아암", "guide.phon.18": "죤싱 둥두 네째떼", "guide.phon.19": "남식 걉뚜 미따싱", "guide.phon.20": "착빠 메빠르 규르식구", "guide.phon.21": "사촉 닥기르 숭메빠", "guide.phon.22": "랑신 기니 양남쑤", "guide.phon.23": "랑왕 쬠찡 착메빠르", "guide.phon.24": "남식 닥니 네빠르규르", "guide.phon.25": "쎔끼 랑뽀 앤땅왜", "guide.phon.26": "나르메 뇌빠 졔바따르", "guide.phon.27": "랑첸 마툴 뇨빠이", "guide.phon.28": "디나 데다이 뇌미졔", "guide.phon.29": "꾼네 댄빼 탁빠이", "guide.phon.30": "쎔끼 랑뽀 담딱나", "guide.phon.31": "직빠 탐째 메규르싱", "guide.phon.32": "게와 탐째 락뚜 옹", "guide.phon.33": "데좨 당니 까툽꾼", "guide.phon.34": "윤링 뒤수 째졔뀽", "guide.phon.35": "쎔셴 앵빼 졔빠니", "guide.phon.36": "데니 릭빼 돈메쑹", "guide.phon.37": "쎔쑹 되빠 남라니", "guide.phon.38": "댄빠 당니 셰신닥", "guide.phon.39": "탐째 배빼 쑹식째", "guide.phon.40": "닥니 대따르 탤모쟈르", "guide.phon.41": "셰신 메빼 쎔댄빼", "guide.phon.42": "퇴당 쌈당 곰빠양", "guide.phon.43": "로돌 붐빼 츄신두", "guide.phon.44": "댄빠 라니 데미네", "guide.phon.45": "퇴댄 대빠 짼당니", "guide.phon.46": "쫀빠 후르렌 두마양", "guide.phon.47": "셰신 메빼 꼰착빼", "guide.phon.48": "뚱왜 뇩당 째빠르규르", "guide.phon.49": "셰신 메빼 춈꾼닥", "guide.phon.50": "댄빠 냠빼 졔당왜", "guide.phon.51": "쏘남 닥니 네르 싹뀽", "guide.phon.52": "꾼뿨 톡신 앤도르도", "guide.phon.53": "뇬몽 춈꾼 촉디니", "guide.phon.54": "락깝 촐와르 졔빠떼", "guide.phon.55": "락녜 규르네 게톡찡", "guide.phon.56": "데도이 쏙뀽 좀빠르졔", "guide.phon.57": "데왜 댄빠 이고네", "guide.phon.58": "궁두 남양 이땅오", "guide.phon.59": "쏭나앙 앤도이 뇌빠닥", "guide.phon.60": "댄빠르 졔떼 네와르 샥", "guide.phon.61": "라마 당니 독빠래", "guide.phon.62": "켄뿨 졔쑤 땐빠당", "guide.phon.63": "직빼 깰댄 귀졔라", "guide.phon.64": "댄빠 대락 니두께", "guide.ko.1": "그러므로 신심 등은 해태(懈怠)를 제거하기 위해 수습한다.", "guide.ko.2": "지(止, 싸마타)를 온전하게 갖춘 관(위빠사나)에 의해", "guide.ko.3": "번뇌를 완전히 멸한다는 것을 알고서", "guide.ko.4": "가장 먼저 지(싸마타)를 추구해야 하리니, 이와 더불어", "guide.ko.5": "세간에 대한 집착이 없어야 환희가 성취된다네.", "guide.ko.6": "어리석은 이와 인연을 함께 하면", "guide.ko.7": "반드시 악도에 떨어지게 되리니", "guide.ko.8": "[성자와는] 인연을 함께 하지 않는 곳으로 이끌거늘", "guide.ko.9": "어리석은 이를 의지하는 것이 무슨 소용 있겠는가.", "guide.ko.10": "어리석은 이와 어울리면 어리석은 이들에게서", "guide.ko.11": "자기는 칭찬하고 남에게는 비난하며", "guide.ko.12": "윤회를 즐거워하는 잡담 등", "guide.ko.13": "불선(不善)은 어떻게 해서든 반드시 생겨나네.", "guide.ko.14": "숲속의 사슴과 새들과", "guide.ko.15": "나무들은 듣기 싫은 말을 하지 않네.", "guide.ko.16": "어울리면 안락을 주는 그들과", "guide.ko.17": "언젠가는 함께 내가 머물게 되기를.", "guide.ko.18": "동굴이나 빈 절간, 혹은", "guide.ko.19": "큰 나무 아래 머무르며", "guide.ko.20": "언젠가는 [지난 날을] 뒤돌아 보지 않고", "guide.ko.21": "집착 없게 될 수 있을까.", "guide.ko.22": "내 소유의 땅으로 취할 바 없는", "guide.ko.23": "본래 그대로 드넓은 곳에서", "guide.ko.24": "자유롭게 행하고 집착 없이", "guide.ko.25": "언젠가는 내가 머물게 되기를.", "guide.ko.26": "정념은 대상을 망각하는 것의 대치법(對治法)이다.", "guide.ko.27": "정지는 혼침(昏沈)과 도거(掉擧)의 대치법으로, 정지에 의해 혼침과 도거를 바르게 깨닫기 때문이다.", "guide.ko.28": "마음의 코끼리를 풀어놓으면", "guide.ko.29": "무간지옥의 해를 끼치는 것처럼,", "guide.ko.30": "길들여지지 않은 미친 코끼리가", "guide.ko.31": "여기서 그와 같은 해를 끼치지는 못하네.", "guide.ko.32": "완전한 정념의 밧줄로", "guide.ko.33": "마음의 코끼리를 단단히 매어두면", "guide.ko.34": "일체의 두려움은 사라지고", "guide.ko.35": "일체의 선업이 손안에 들어오리라.", "guide.ko.36": "염송과 온갖 고행을", "guide.ko.37": "오랜 시간 행했을지라도", "guide.ko.38": "마음이 다른 곳에서 산란하여 행한 것은", "guide.ko.39": "진여를 깨달은 분(부처님)께서 의미없다고 설하셨네.", "guide.ko.40": "마음을 수호하고자 하는 이들에게", "guide.ko.41": "“정념(正念)과 정지(正知)를", "guide.ko.42": "모든 노력을 다해서 지키라” 라고", "guide.ko.43": "나는 이와 같이 두 손 모아 청하노라.", "guide.ko.44": "정지 없는 마음을 지닌 수행자가", "guide.ko.45": "문(聞)과 사(思)와 수(修)를 닦을지라도", "guide.ko.46": "구멍난 물병의 물처럼", "guide.ko.47": "마음이 정념에 머물지 않네.", "guide.ko.48": "배움을 갖추고 신심이 있으며", "guide.ko.49": "정진을 힘써 행하는 많은 이들도", "guide.ko.50": "정지 없는 허물로 인하여", "guide.ko.51": "타락의 혼탁함을 갖게 되네.", "guide.ko.52": "무정지(無正知)의 도둑들은", "guide.ko.53": "정념이 약해지는 것에 뒤따라오기에", "guide.ko.54": "많은 복덕을 쌓았을지라도", "guide.ko.55": "도둑에게 빼앗기듯 악도에 떨어지네.", "guide.ko.56": "번뇌라는 이 도적떼는", "guide.ko.57": "빈틈을 노리는데", "guide.ko.58": "그 틈을 찾고서 선업을 훔치고", "guide.ko.59": "선취(善趣)의 생명마저 파괴시키네.", "guide.ko.60": "그러므로 정념이 마음의 문에서", "guide.ko.61": "결코 떠나지 않게 해야 하리라.", "guide.ko.62": "놓치더라도 악도의 해로움을", "guide.ko.63": "상기하여 [정념에] 근주(近住)해야 하리라.", "guide.ko.64": "스승과 함께 하거나", "guide.ko.65": "전교사(傳教師)의 가르침을 따르고", "guide.ko.66": "경외의 두려움으로 공경하는 선연이 있는 자에게", "guide.ko.67": "정념이 쉽게 생겨나리라.", "guide.ko.68": "관상의 대상(所緣)을 ‘지극히 명료하게 수습’해야 한다는 것은, 대체로 일반적인 수습을 할 때 [거기에 대상이] 존재한다고 생각하는 것과, 거무스름하고 희미한 정도로 [대상을] 수습한다는 것이 아니다.<br>그것은 소연의 형태와 색깔의 특징(性相)을 명료하게 수습한 힘에 의해서, 그 이후에 관상하려는 대상이 매우 또렷해지는 것이다.<br>그러므로 관상의 대상을 ‘지극히 명료하게 수습’해야 한다.", "guide.ko.69": "혼침과 도거의 지배를 받지 않아야 한다는 것은, 관상의 대상(所緣)을 지극히 명료하게 수습할 때 이 두 가지의 지배를 받고서 수행해서는 안 된다는 것이다.<br>그러므로 <strong>[마음이] 가라앉으면 고양시키고, [마음이] 들뜨면 잡아내려야 한다.</strong>", "guide.ko.70": "숨을 들이쉬고 내쉬는 것을 염(念)하는 것(出入息念)은,<br>[자성은] 지혜이고, [의지처는] 오지(五地)이며, [대상은] 바람(호흡)이다.<br>욕계에 의지하며 외도에게는 없는 이것은,<br>수식관 등 여섯 가지이다.", "guide.ko.71": "그 중에서 수식관은, 숨을 들이쉬는 것과 내쉬는 것들에 마음을 고정하는 것이니, 오직 그것들의 자성을 착란 없이 정념(正念)으로 세어야 한다.", "dim.label": "실참 중 화면 밝기", "dim.aria": "실참 중 화면 밝기 선택", "dim.100": "기본 (100%)", "dim.60": "조금 어둡게 (60%)", "dim.30": "어둡게 (30%)", "dim.12": "최소 밝기 (12%)", "dim.hint": "실참 중 화면을 한 번 탭하면 5초 동안 밝게 보입니다.", "wake.idle": "실참 중 화면 켜짐 유지", "wake.active": "화면 켜짐 유지 중", "wake.unavailable": "화면 켜짐 유지를 준비 중", "wake.unsupported": "이 브라우저는 화면 켜짐 유지를 지원하지 않아요", "settings.note.wake": "실참 중에는 화면이 저절로 꺼지지 않도록 유지합니다. (지원되는 브라우저에서만 동작)", "settings.note.dim": "웹 브라우저 특성상 화면 어두움은 다크 필터로 동작합니다."}, "en": {"settings.aria": "Settings", "ui.title": "Buddhist Meditation Gom <span style=\"font-size:19px;font-weight:400;color:var(--brass);\">(སྒོམ།)</span>", "ui.sub": "A meditation app based on Meditation Guide 1 of Serdrak Ling Buddhist Meditation Center<br>— The basics of meditation, breath-counting practice —", "tab.timer": "Timer", "tab.posture": "Posture", "tab.object": "Object", "tab.guide": "Guide", "tab.log": "Log", "ui.nav.aria": "Meditation menu", "timer.dur.aria": "Choose meditation duration", "timer.dur.5": "5 min", "timer.dur.10": "10 min", "timer.dur.15": "15 min", "timer.dur.20": "20 min", "timer.dur.30": "30 min", "timer.dur.45": "45 min", "timer.dur.60": "60 min", "timer.dur.90": "90 min", "timer.dur.120": "120 min", "timer.reset": "Reset", "timer.interval.label": "Interval bell (singing bowl)", "timer.interval.0": "None", "timer.interval.1": "Every 1 min (for testing)", "timer.interval.5": "Every 5 min", "timer.interval.10": "Every 10 min", "timer.interval.15": "Every 15 min", "timer.interval.30": "Every 30 min", "timer.prep.label": "Preparation before entering samādhi", "timer.prep.0": "Start immediately (recommended)", "timer.prep.10": "10 sec to settle the breath", "timer.prep.30": "30 sec: aspiration and posture check", "timer.preview": "Preview singing bowl", "timer.breath.title": "Breath Counting (1–10)", "timer.breath.desc": "As the Kośa instructs, count the in-breath and out-breath by their own nature, without confusion. If you lose count, return to 1.", "timer.breath.aria": "Count the breath", "timer.breath.tap": "tap +1", "timer.breath.reset": "To 1", "timer.posture.title": "Posture check before practice", "timer.posture.open": "Open the 7-point posture", "timer.quote.text": "When the mind grows weary, one should rest again and then enter [samādhi].<br>In this way, one should remain for one fixed period (about 24 minutes), a half sitting, or a whole sitting—for as long as [one] can bear.", "timer.quote.src": "— From the Bhāvanākrama (修習次第), Part III", "posture.title": "Vairocana Seven-Point Posture", "posture.lead": "<span style=\"color:var(--brass);\">རྣམ་སྣང་ཆོས་བདུན།</span> · Before practicing calm abiding (śamatha), check these seven points in order to settle body and breath. Tap each item to check it.", "posture.clear": "Clear checks", "posture.startBtn": "Finish checking and go to the timer", "object.title": "Object of Focus <span style=\"font-weight:500;font-size:14.5px;color:var(--ink-muted);\">(object of meditation)</span>", "object.imgAlt": "‘Shakyamuni Buddha Tibetan Thangka’ Serdrak Ling Buddhist Meditation Center", "object.caption": "‘Shakyamuni Buddha Tibetan Thangka’<br><span style=\"font-weight:500;font-size:15px;color:var(--ink-muted);\">Serdrak Ling Buddhist Meditation Center</span>", "object.note": "Tap the thangka to see it large on a dark screen.<br>Gaze quietly so that the Buddha's form and colors become clear.", "object.open": "Fullscreen", "object.toTimer": "Go to timer", "object.modalAria": "‘Shakyamuni Buddha Tibetan Thangka’ Serdrak Ling Buddhist Meditation Center, fullscreen", "object.modalCap": "‘Shakyamuni Buddha Tibetan Thangka’<br>Serdrak Ling Buddhist Meditation Center", "object.close": "Close", "guide.toggleTib": "Tibetan Script", "guide.togglePhon": "Phonetic Reading", "log.title": "Practice Log", "log.lead": "When a session ends, the log window opens automatically. Briefly note dullness and excitement to watch the flow of your practice.", "log.stat.count": "Total sittings", "log.stat.mins": "Total time (min)", "log.stat.avg": "Average (min)", "log.manual": "Add a log manually", "log.recent": "Recent entries", "common.foot": "All practice records and settings are stored safely on this device.", "modal.title": "Dedication · Practice Check", "modal.minLabel": "Practice time (min)", "modal.stateLabel": "Clear comprehension (正知) check", "state.calm": "Clear · Calm", "state.dull": "Dullness", "state.excite": "Excitement", "modal.memoPlaceholder": "Briefly note the breath, the clarity of the object, and any awareness that arose.", "modal.close": "Close", "modal.save": "Save entry", "settings.title": "Settings", "settings.desc": "Choose the language. Your choice takes effect across the whole app at once.", "settings.close": "Close", "settings.groupAria": "Choose language", "settings.contactTitle": "Center · Contact", "link.blog": "Visit Center Blog", "link.email": "Email Abbot", "link.copy": "Copy", "link.copied": "Copied", "lang.ko": "한국어", "lang.en": "English", "lang.ja": "日本語", "phase.idle": "Preparing to Sit", "phase.prep": "Entering Samādhi", "phase.running": "Practice · Breath Counting", "phase.paused": "Paused", "sub.idle": "{m} min practice<br>Begin after taking refuge and arousing bodhicitta", "sub.prep": "Check the seven-point posture<br>and settle into a deep breath", "sub.running": "When the mind sinks, lift it up;<br>when it is excited, let it settle.", "sub.paused": "When ready,<br>continue again.", "btn.start": "Start Sitting", "btn.pause": "Pause", "btn.resume": "Resume", "status.default": "Bell: 3 strikes at start · 1 at interval · 3 at end", "status.end3": "Bell: 3 closing strikes", "status.mid1": "Bell: 1 interval strike", "status.pre10": "Bell: 3 strikes after 10 sec of preparation", "status.pre30": "Bell: 3 strikes after 30 sec of preparation", "status.start3": "Bell: 3 opening strikes", "status.paused": "Paused", "status.resumeWait": "Bell: standing by to continue", "status.preview": "Bell: 1 preview strike", "status.blockedSuffix": " (autoplay blocked)", "posture.count": "{done} / 7 complete", "posture.mini": "Vairocana seven-point posture {done} / 7 checked", "posture.1.title": "Legs · Full or Half Lotus", "posture.1.desc": "Place both feet on the thighs, or if that is difficult, settle the lower body firmly in the half-lotus or another comfortable sitting posture.", "posture.2.title": "Hands · Meditation Mudrā", "posture.2.desc": "Rest the right hand on the left palm, lightly touch the tips of the thumbs together, and place them comfortably in front of the lower abdomen, below the navel.", "posture.3.title": "Waist and Spine · Straight as an Arrow", "posture.3.desc": "Without excessive tension or leaning back, let the spine rise naturally straight like an arrow shaft.", "posture.4.title": "Shoulders · Balanced and Relaxed", "posture.4.desc": "Level both shoulders, let them open naturally, and release unnecessary tension downward.", "posture.5.title": "Neck and Head · Gently Hooked In", "posture.5.desc": "Draw the chin slightly inward so the back of the neck lengthens, and keep the head from tilting forward or back.", "posture.6.title": "Mouth and Tongue · Naturally Closed", "posture.6.desc": "Keep lips and teeth comfortably closed, rest the tip of the tongue lightly against the palate behind the upper teeth, and let saliva and breath be steadied.", "posture.7.title": "Gaze · 45° below the tip of the nose", "posture.7.desc": "Half-open the eyes slightly or close them softly, and rest the gaze calmly in the space below the tip of the nose.", "log.empty": "No sitting records yet.", "log.item": "{m} min sitting", "log.del": "Delete entry", "modal.desc.default": "How was your mind during today's sitting?", "modal.desc.complete": "You have completed the sitting fully. Pause a moment to dedicate the merit and note your state.", "modal.desc.manual": "Record the time you practiced on your own.", "lang.auto": "Follow device language", "guide.ch.1": "1. Taking Refuge and Arousing Bodhicitta", "guide.ch.2": "2. The Meaning and Necessity of Meditation (Śamatha)", "guide.ch.3": "3. Conditions for Meditation", "guide.ch.4": "4. Tools of Meditation", "guide.ch.5": "5. Applying Meditation in Practice", "guide.ch.6": "6. Stages of Meditative Practice", "guide.sub.1": "1) Separating from foolish company", "guide.sub.2": "2) Securing a suitable place", "guide.sub.3": "1) Mindfulness (དྲན་པ།, smṛti, 正念)", "guide.sub.4": "2) Clear Comprehension (ཤེས་བཞིན།, saṃprajanya, 正知)", "guide.sub.5": "1) Verses on Mindfulness (正念)", "guide.sub.6": "2) Verses on Clear Comprehension (正知)", "guide.sub.7": "1) Mindfulness of Breathing (གྲངས་པ།, 數息觀)", "guide.src.1": "From the Bhāvanākrama (修習次第), Part I", "guide.src.2": "From the Bodhicaryāvatāra (入菩提行論), Chapter 8 (Meditative Concentration, 禪定品), Verse 4", "guide.src.3": "From the Bodhicaryāvatāra, Chapter 8 (Meditative Concentration, 禪定品), Verse 9", "guide.src.4": "From the Bodhicaryāvatāra, Chapter 8 (Meditative Concentration, 禪定品), Verse 13", "guide.src.5": "From the Bodhicaryāvatāra, Chapter 8 (Meditative Concentration, 禪定品), Verses 25, 26, 27", "guide.src.6": "From the Bhāvanākrama, Part I", "guide.src.7": "From the Bhāvanākrama, Part I", "guide.src.8": "From the Bodhicaryāvatāra, Chapter 5 (Guarding Clear Comprehension, 正知品), Verses 2, 3", "guide.src.9": "From the Bodhicaryāvatāra, Chapter 5 (Guarding Clear Comprehension, 正知品), Verse 16", "guide.src.10": "From the Bodhicaryāvatāra, Chapter 5 (Guarding Clear Comprehension, 正知品), Verse 23", "guide.src.11": "From the Bodhicaryāvatāra, Chapter 5 (Guarding Clear Comprehension, 正知品), Verses 25–30", "guide.src.12": "From the Bhāvanākrama, Part II", "guide.src.13": "From the Bhāvanākrama, Part II", "guide.src.14": "From the Abhidharmakośa (阿毘達磨俱舍論), Chapter 6 (The Noble Ones, 賢聖品), Verse 12", "guide.src.15": "From the Kośabhāṣya, the Chimzö (མཆིམས་མཛོད), Chapter 6 (賢聖品), Commentary on Verse 12", "guide.phon.1": "zhi-né rab-tu den-pé lhag-tong gi", "guide.phon.2": "nyön-mong nam-par jom-par she-jé né", "guide.phon.3": "thok-mar zhi-né tsal-ja de-yang ni", "guide.phon.4": "jik-ten chak-pa me-la ngön-ga drub", "guide.phon.5": "ji-dang kel-wa nyam-chöm na", "guide.phon.6": "ngé-par ngen-dror dro-gyur té", "guide.phon.7": "kel mi nyam-par tri-jé na", "guide.phon.8": "ji-pa ten-pé chi-zhik ja", "guide.phon.9": "ji-dang dok na ji-pa lé", "guide.phon.10": "dak-tö shen-la me-pa dang", "guide.phon.11": "khor-war ga-wé tam-la sok", "guide.phon.12": "mi-ge chi-kang ngé-par jung", "guide.phon.13": "nak-na ri-dak ja-nam dang", "guide.phon.14": "shing-nam mi-nyen jö mi-jé", "guide.phon.15": "dok na de-wa de-dak dang", "guide.phon.16": "nam-zhik hlen-jik dak né-gyur", "guide.phon.17": "phuk-gam lha-khang tong-pa am", "guide.phon.18": "jön-shing drung-du né-tsé té", "guide.phon.19": "nam-zhik gyab-tu mi-ta zhing", "guide.phon.20": "chak-pa me-par gyur-zhik gu", "guide.phon.21": "sa-chok dak-gir zung-me-pa", "guide.phon.22": "rang-zhin gi-ni yang-nam su", "guide.phon.23": "rang-wang chö-ching chak-me-par", "guide.phon.24": "nam-zhik dak-ni né-par gyur", "guide.phon.25": "sem-kyi lang-po yen-tang-wé", "guide.phon.26": "nar-mé nö-pa jé-pa tar", "guide.phon.27": "lang-chen ma-tul nyö-pé", "guide.phon.28": "di-na de-dré nö mi-jé", "guide.phon.29": "kün-né den-pé thak-pé", "guide.phon.30": "sem-kyi lang-po dam-tak na", "guide.phon.31": "jik-pa tam-ché me-gyur zhing", "guide.phon.32": "ge-wa tam-ché lak-tu ong", "guide.phon.33": "da-jö dang-ni ka-thub kün", "guide.phon.34": "yün-ring dü-su ché-jé kyong", "guide.phon.35": "sem-shen eng-pé jé-pa ni", "guide.phon.36": "de-nyi rik-pé dön-me sung", "guide.phon.37": "sem-sung dö-pa nam-la ni", "guide.phon.38": "den-pa dang-ni she-zhin dak", "guide.phon.39": "tam-ché be-pé sung-shik jé", "guide.phon.40": "dak-ni de-tar thal-mo jar", "guide.phon.41": "she-zhin me-pé sem-den-pé", "guide.phon.42": "thö-dang sam-dang gom-pa yang", "guide.phon.43": "lo-döl bum-pé chu-zhin du", "guide.phon.44": "den-pa la-ni de mi-né", "guide.phon.45": "thö-den de-pa chen-dang ni", "guide.phon.46": "tsön-pa lhur-len du-ma yang", "guide.phon.47": "she-zhin me-pé kön-chak-pé", "guide.phon.48": "tung-wé nyok dang jé-par gyur", "guide.phon.49": "she-zhin me-pé chom-kün dak", "guide.phon.50": "den-pa nyam-pé je-dang-wé", "guide.phon.51": "sö-nam dak-ni nyer-sak kyong", "guide.phon.52": "kün-pö tok-zhin ngen-dror dro", "guide.phon.53": "nyön-mong chom-kün tsok di ni", "guide.phon.54": "lak-kab tsöl-war jé-pa té", "guide.phon.55": "lak-nyé gyur-né ge-tok ching", "guide.phon.56": "de-dröi sok kyang jom-par jé", "guide.phon.57": "de-wé den-pa yi-go né", "guide.phon.58": "gü-du nam-yang mi-tang-ngo", "guide.phon.59": "song-na-ang ngen-dröi nö-pa dak", "guide.phon.60": "den-par jé-té nyé-war zhak", "guide.phon.61": "la-ma dang-ni dok-pa lé", "guide.phon.62": "khen-pö je-su ten-pa dang", "guide.phon.63": "jik-pé kel-den gü-jé la", "guide.phon.64": "den-pa de-lak nyi-du kyé", "guide.ko.1": "Therefore, faith and the like are cultivated in order to remove laziness (kausīdya).", "guide.ko.2": "By insight (vipaśyanā) fully endowed with calm abiding (śamatha),", "guide.ko.3": "knowing that the afflictions (kleśa) are utterly destroyed,", "guide.ko.4": "one should first of all seek calm abiding; and that too", "guide.ko.5": "is accomplished through joy (abhirati) and freedom from attachment to the world.", "guide.ko.6": "If you share your company with the childish,", "guide.ko.7": "you will surely fall into the lower realms;", "guide.ko.8": "if they lead you to a state of company not shared [with the noble],", "guide.ko.9": "what use is it to rely upon the childish?", "guide.ko.10": "If you keep company with the childish, from them", "guide.ko.11": "praising oneself and disparaging others,", "guide.ko.12": "idle talk that delights in saṃsāra, and so forth—", "guide.ko.13": "non-virtue (akuśala) is sure to arise in every way.", "guide.ko.14": "In the forest, with the deer and the birds", "guide.ko.15": "and the trees, which speak no unpleasant words—", "guide.ko.16": "with those who bring happiness when befriended—", "guide.ko.17": "when shall I come to dwell together with them?", "guide.ko.18": "In a cave, or an empty shrine, or", "guide.ko.19": "dwelling beneath a spreading tree,", "guide.ko.20": "when shall I no longer look back [to the past],", "guide.ko.21": "and come to be free of attachment?", "guide.ko.22": "In places not taken as one's own land—", "guide.ko.23": "wide open by their very nature—", "guide.ko.24": "acting freely and without attachment,", "guide.ko.25": "when shall I come to dwell?", "guide.ko.26": "Mindfulness (smṛti) is the antidote (pratipakṣa) to forgetting the object.", "guide.ko.27": "Clear comprehension (saṃprajanya) is the antidote to sinking (dullness) and excitement (restlessness), because by means of it sinking and excitement are correctly recognized.", "guide.ko.28": "If the elephant of the mind is let loose,", "guide.ko.29": "it brings harm like that of the Avīci hell;", "guide.ko.30": "yet an untamed, mad elephant", "guide.ko.31": "cannot do such harm here.", "guide.ko.32": "With the rope of all-embracing mindfulness,", "guide.ko.33": "if the elephant of the mind is bound fast,", "guide.ko.34": "all fears will vanish,", "guide.ko.35": "and every virtue will come into your hands.", "guide.ko.36": "Recitation and every austerity", "guide.ko.37": "even if practiced for a long time,", "guide.ko.38": "what is done with the mind distracted elsewhere", "guide.ko.39": "the Knower of Reality (tattvajña, the Buddha) declared to be meaningless.", "guide.ko.40": "To those who wish to guard their minds,", "guide.ko.41": "“Mindfulness (正念) and clear comprehension (正知)—", "guide.ko.42": "guard them with all your effort”—", "guide.ko.43": "I join my palms and pray thus.", "guide.ko.44": "One whose mind lacks clear comprehension,", "guide.ko.45": "even if he cultivates hearing (聞), reflection (思), and meditation (修),", "guide.ko.46": "like water in a leaking jar,", "guide.ko.47": "his mindfulness does not remain.", "guide.ko.48": "Many who are learned and have faith,", "guide.ko.49": "and who strive with great effort,", "guide.ko.50": "through the fault of lacking clear comprehension,", "guide.ko.51": "come to share in the mire of downfall.", "guide.ko.52": "Those thieves, the lack of clear comprehension,", "guide.ko.53": "following upon the decline of mindfulness,", "guide.ko.54": "even if much merit (puṇya) has been accumulated,", "guide.ko.55": "plunder it like thieves, and one falls into the lower realms.", "guide.ko.56": "This band of thieves, the afflictions (kleśa),", "guide.ko.57": "look for an opening;", "guide.ko.58": "once it finds an opening, it steals virtue", "guide.ko.59": "and destroys even the life of the happy realms (善趣).", "guide.ko.60": "Therefore, from the gate of the mind, mindfulness", "guide.ko.61": "should never be let go.", "guide.ko.62": "Even if it is lost, recalling the harms of the lower realms,", "guide.ko.63": "one should recollect and again dwell close [in mindfulness].", "guide.ko.64": "Through association with a spiritual teacher (lama),", "guide.ko.65": "following the instruction of the preceptor (upādhyāya),", "guide.ko.66": "for the fortunate who revere him with awe,", "guide.ko.67": "mindfulness arises easily.", "guide.ko.68": "To cultivate the object of observation (ālambana) “with utmost clarity” does not mean merely thinking, in ordinary practice in general, that [the object] is present, nor cultivating it only darkly and dimly.<br>By the power of cultivating the defining characteristics (性相) of the object's form and color with clarity, the object to be observed later becomes extremely vivid.<br>Therefore, one should cultivate the object of observation “with utmost clarity.”", "guide.ko.69": "To not be under the sway of sinking and excitement means that when cultivating the object of observation (ālambana) with utmost clarity, one should not practice under the sway of these two.<br>Therefore <strong>when [the mind] sinks, it should be uplifted; when it is excited, it should be settled down.</strong>", "guide.ko.70": "Mindfulness of breathing in and breathing out (出入息念) is,<br>[by nature] wisdom; [its support is] the five grounds (五地); [its object is] wind (the breath).<br>This, which relies on the desire realm and is absent among non-Buddhists,<br>has six forms: breath counting (數息觀) and so on.", "guide.ko.71": "Among these, breath counting is fixing the mind upon the in-breaths and out-breaths, and counting them with mindfulness (正念) without confusion, only with respect to their own nature.", "dim.label": "Screen brightness during practice", "dim.aria": "Choose screen brightness during practice", "dim.100": "Normal (100%)", "dim.60": "Slightly dim (60%)", "dim.30": "Dim (30%)", "dim.12": "Minimum (12%)", "dim.hint": "Tap the screen once during practice to see it bright for 5 seconds.", "wake.idle": "Keep screen on during practice", "wake.active": "Screen kept on", "wake.unavailable": "Preparing to keep the screen on", "wake.unsupported": "This browser cannot keep the screen on", "settings.note.wake": "During practice the screen is kept from turning off. (Works only in supported browsers.)", "settings.note.dim": "On the web, dimming works as a dark filter over the screen."}, "ja": {"settings.aria": "設定", "ui.title": "仏教瞑想 ゴム <span style=\"font-size:19px;font-weight:400;color:var(--brass);\">(སྒོམ།)</span>", "ui.sub": "金岩仏学禅院（セルダクリン）「瞑想指針書1」に基づく瞑想アプリ<br>— 瞑想の基本、数息観の実修 —", "tab.timer": "タイマー", "tab.posture": "七支坐法", "tab.object": "所縁", "tab.guide": "指針書", "tab.log": "記録", "ui.nav.aria": "瞑想メニュー", "timer.dur.aria": "瞑想の時間を選ぶ", "timer.dur.5": "5分", "timer.dur.10": "10分", "timer.dur.15": "15分", "timer.dur.20": "20分", "timer.dur.30": "30分", "timer.dur.45": "45分", "timer.dur.60": "60分", "timer.dur.90": "90分", "timer.dur.120": "120分", "timer.reset": "リセット", "timer.interval.label": "中間の鐘（シンギングボウル）", "timer.interval.0": "なし", "timer.interval.1": "1分ごと（テスト用）", "timer.interval.5": "5分ごと", "timer.interval.10": "10分ごと", "timer.interval.15": "15分ごと", "timer.interval.30": "30分ごと", "timer.prep.label": "入定の準備時間", "timer.prep.0": "すぐに始める（推奨）", "timer.prep.10": "10秒 呼吸を整える", "timer.prep.30": "30秒 発心・姿勢の点検", "timer.preview": "シンギングボウルを試聴", "timer.breath.title": "数息観 呼吸を数える（1〜10）", "timer.breath.desc": "『倶舎論』の教えのとおり、吸う息・吐く息の自性を誤りなく数えてみてください。数え損ねたら、また1に戻ります。", "timer.breath.aria": "呼吸を数える", "timer.breath.tap": "タップ +1", "timer.breath.reset": "1に戻す", "timer.posture.title": "実修前の姿勢確認", "timer.posture.open": "七支坐法を開く", "timer.quote.text": "心が疲れたときは、再び休息をとってから〔三昧に〕入らなければならない。<br>このような順序で、一定の時（約24分）か、半座か、一座か、〔自分が〕堪えられるだけのその時間、とどまらなければならない。", "timer.quote.src": "— 『修習次第』下篇より", "posture.title": "毘盧遮那七支坐法", "posture.lead": "<span style=\"color:var(--brass);\">རྣམ་སྣང་ཆོས་བདུན།</span> · 止（シャマタ）を実修する前に、この七つを順に確かめて身と息を整えます。各項目をタップしてチェックしてください。", "posture.clear": "チェックを外す", "posture.startBtn": "姿勢の確認を終えてタイマーへ", "object.title": "所縁境 <span style=\"font-weight:500;font-size:14.5px;color:var(--ink-muted);\">（瞑想の対象）</span>", "object.imgAlt": "「釈迦牟尼仏チベットタンカ」 Serdrak Ling（金岩仏学禅院）", "object.caption": "「釈迦牟尼仏チベットタンカ」<br><span style=\"font-weight:500;font-size:15px;color:var(--ink-muted);\">Serdrak Ling（金岩仏学禅院）</span>", "object.note": "タンカをタップすると、暗い画面で大きくご覧いただけます。<br>仏の姿とお色がはっきりと現れるよう、静かに見つめてください。", "object.open": "全画面で見る", "object.toTimer": "タイマーへ", "object.modalAria": "「釈迦牟尼仏チベットタンカ」 Serdrak Ling（金岩仏学禅院） 全画面", "object.modalCap": "「釈迦牟尼仏チベットタンカ」 &nbsp;Serdrak Ling（金岩仏学禅院）", "object.close": "閉じる", "guide.toggleTib": "チベット語表示", "guide.togglePhon": "読み方表示", "log.title": "修行の記録", "log.lead": "実修が終わると自動で記録の画面が開きます。昏沈・掉挙の状態を軽く記しておけば、修行の流れを見つめられます。", "log.stat.count": "累計坐禅（回）", "log.stat.mins": "合計時間（分）", "log.stat.avg": "平均時間（分）", "log.manual": "手動で記録を追加", "log.recent": "最近の記録", "common.foot": "すべての修行記録と設定は、端末の中に安全に保存されます。", "modal.title": "回向・実修の点検", "modal.minLabel": "修行時間（分）", "modal.stateLabel": "正知の点検", "state.calm": "明瞭・平穏", "state.dull": "昏沈", "state.excite": "掉挙", "modal.memoPlaceholder": "呼吸、所縁の明瞭さ、浮かんだ気づきを短く書き留めてみてください。", "modal.close": "閉じる", "modal.save": "記録を保存", "settings.title": "設定", "settings.desc": "言語を選んでください。選ぶとすぐにアプリ全体に反映されます。", "settings.close": "閉じる", "settings.groupAria": "言語を選ぶ", "settings.contactTitle": "禅院案内・お問い合わせ", "link.blog": "禅院ブログを開く", "link.email": "禅院長メール", "link.copy": "コピー", "link.copied": "完了", "lang.ko": "한국어", "lang.en": "English", "lang.ja": "日本語", "phase.idle": "坐禅の準備", "phase.prep": "入定の準備", "phase.running": "実修・数息観", "phase.paused": "一時停止", "sub.idle": "{m}分の実修<br>帰依・発心ののち<br>始めてください", "sub.prep": "七支坐法を確かめ<br>深い呼吸を整えてください", "sub.running": "沈んだら高め起こし<br>浮き立ったら鎮めてください", "sub.paused": "準備ができたら<br>また続けてください", "btn.start": "坐禅を始める", "btn.pause": "一時停止", "btn.resume": "続ける", "status.default": "鐘：開始3打・中間1打・終了3打", "status.end3": "鐘：終了3打が鳴りました", "status.mid1": "鐘：中間1打が鳴りました", "status.pre10": "鐘：10秒の準備後に3打", "status.pre30": "鐘：30秒の準備後に3打", "status.start3": "鐘：開始3打が鳴りました", "status.paused": "一時停止中", "status.resumeWait": "鐘：再開を待機中", "status.preview": "鐘：試聴1打", "status.blockedSuffix": "（自動再生がブロックされました）", "posture.count": "{done} / 7 完了", "posture.mini": "毘盧遮那七支坐法 {done} / 7 確認済み", "posture.1.title": "脚・結跏趺坐／半跏趺坐", "posture.1.desc": "両足を太ももの上にのせ、無理な場合は半跏趺坐や楽な座り方で下半身をしっかりと整えます。", "posture.2.title": "手・禅定印", "posture.2.desc": "右手を左手の上に重ね、両の親指の先を軽く合わせ、へその下の丹田の前に楽に置きます。", "posture.3.title": "腰・背骨・矢のようにまっすぐ", "posture.3.desc": "過度に力を入れたり後ろに反ったりせず、背骨が矢柄のように自然にまっすぐ立つようにします。", "posture.4.title": "肩・均等と弛緩", "posture.4.desc": "両肩の高さを揃えて自然に広げ、余分な力を下へ抜きます。", "posture.5.title": "頸・頭・鉤のように引く", "posture.5.desc": "あごをわずかに内へ引き、うなじを長く伸ばして、頭が前後に傾かないようにします。", "posture.6.title": "口・舌・自然に閉じる", "posture.6.desc": "唇と歯は楽に閉じ、舌の先を上の歯の裏の上あごに軽くつけて、唾液と息を整えます。", "posture.7.title": "視線・鼻先の下45度", "posture.7.desc": "目をわずかに半開きにするか、やわらかく閉じ、鼻先の下の空間に視線を静かに置きます。", "log.empty": "まだ坐禅の記録がありません。", "log.item": "{m}分の坐禅", "log.del": "記録を削除", "modal.desc.default": "今日の坐禅で、心の状態はどうでしたか？", "modal.desc.complete": "坐禅を円満に終えました。しばらく回向して、状態を記しておきましょう。", "modal.desc.manual": "ご自身で実修した時間を記録しておいてください。", "lang.auto": "端末の言語に従う", "guide.ch.1": "1. 帰依と発心", "guide.ch.2": "2. 瞑想（シャマタ）の意味と必要性", "guide.ch.3": "3. 瞑想のための条件", "guide.ch.4": "4. 瞑想の道具", "guide.ch.5": "5. 瞑想の実際的な適用", "guide.ch.6": "6. 実修の段階", "guide.sub.1": "1) 愚かな縁からの分離", "guide.sub.2": "2) 適切な場所の確保", "guide.sub.3": "1) 正念（དྲན་པ།、smṛti、正念）", "guide.sub.4": "2) 正知（ཤེས་བཞིན།、saṃprajanya、正知）", "guide.sub.5": "1) 正念に関する偈", "guide.sub.6": "2) 正知に関する偈", "guide.sub.7": "1) 数息観（གྲངས་པ།、数息観）", "guide.src.1": "『修習次第』上篇より", "guide.src.2": "『入菩提行論』第8品（禅定品）偈4より", "guide.src.3": "『入菩提行論』第8品（禅定品）偈9より", "guide.src.4": "『入菩提行論』第8品（禅定品）偈13より", "guide.src.5": "『入菩提行論』第8品（禅定品）偈25・26・27より", "guide.src.6": "『修習次第』上篇より", "guide.src.7": "『修習次第』上篇より", "guide.src.8": "『入菩提行論』第5品（正知品）偈2・3より", "guide.src.9": "『入菩提行論』第5品（正知品）偈16より", "guide.src.10": "『入菩提行論』第5品（正知品）偈23より", "guide.src.11": "『入菩提行論』第5品（正知品）偈25〜30より", "guide.src.12": "『修習次第』中篇より", "guide.src.13": "『修習次第』中篇より", "guide.src.14": "『阿毘達磨倶舎論』第6章（賢聖品）偈12より", "guide.src.15": "『倶舎論釈 チムゾ（མཆིམས་མཛོད）』第6章（賢聖品）偈12の註釈より", "guide.phon.1": "ジネ ラップトゥ デンペ ルハクトン ギ", "guide.phon.2": "ニョンモン ナムパル ジョムパル シェジェ ネ", "guide.phon.3": "トクマル ジネ ツァルジャ デヤン ニ", "guide.phon.4": "ジクテン チャクパ メラ ンゴンガ ドゥブ", "guide.phon.5": "ジダン ケルワ ニャムチョム ナ", "guide.phon.6": "ンゲパル ンゲンドル ドギュル テー", "guide.phon.7": "ケルミ ニャムパル ティジェ ナ", "guide.phon.8": "ジパ テンペ チージク ジャ", "guide.phon.9": "ジダン ドク ナ ジパ レー", "guide.phon.10": "ダクト シェンラ メパ ダン", "guide.phon.11": "コルワル ガウェ タムラ ソク", "guide.phon.12": "ミゲ チーカン ンゲパル ジュン", "guide.phon.13": "ナクナ リダク ジャナム ダン", "guide.phon.14": "シンナム ミニェン ジョ ミジェー", "guide.phon.15": "ドク ナ デワ デダク ダン", "guide.phon.16": "ナムジク レンジク ダク ネギュル", "guide.phon.17": "プクガム ルハカン トンパ アム", "guide.phon.18": "ジョンシン ドゥンドゥ ネツェ テー", "guide.phon.19": "ナムジク ギャップトゥ ミタ シン", "guide.phon.20": "チャクパ メパル ギュルジク グ", "guide.phon.21": "サチョク ダクギル ズンメパ", "guide.phon.22": "ランシン ギニ ヤンナム ス", "guide.phon.23": "ランワン チョーチン チャクメパル", "guide.phon.24": "ナムジク ダクニ ネパル ギュル", "guide.phon.25": "セムキ ランポ イェンタンウェ", "guide.phon.26": "ナルメ ノパ ジェパ タル", "guide.phon.27": "ランチェン マトゥル ニョペ", "guide.phon.28": "ディナ デドレ ノ ミジェー", "guide.phon.29": "キュンネ デンペ タクペ", "guide.phon.30": "セムキ ランポ ダムタク ナ", "guide.phon.31": "ジクパ タムチェ メギュル シン", "guide.phon.32": "ゲワ タムチェ ラクトゥ オン", "guide.phon.33": "ダジョ ダンニ カトゥブ キュン", "guide.phon.34": "ユンリン ドゥス チェジェ キョン", "guide.phon.35": "セムシェン エンペ ジェパ ニ", "guide.phon.36": "デニ リクペ ドンメ スン", "guide.phon.37": "セムスン ドパ ナムラ ニ", "guide.phon.38": "デンパ ダンニ シェシン ダク", "guide.phon.39": "タムチェ ベペ スンシク ジェ", "guide.phon.40": "ダクニ デタル タルモ ジャル", "guide.phon.41": "シェシン メペ セムデンペ", "guide.phon.42": "トデン サムダン ゴムパ ヤン", "guide.phon.43": "ロドル ブムペ チュシンドゥ", "guide.phon.44": "デンパ ラニ デ ミネ", "guide.phon.45": "トデン デパ チェンダンニ", "guide.phon.46": "ツォンパ ルルレン ドゥマ ヤン", "guide.phon.47": "シェシン メペ コンチャクペ", "guide.phon.48": "トゥンウェ ニョク ダン ジェパル ギュル", "guide.phon.49": "シェシン メペ チョムクン ダク", "guide.phon.50": "デンパ ニャムペ ジェダンウェ", "guide.phon.51": "ソナム ダクニ ニェルサク キョン", "guide.phon.52": "クンポ トクシン ンゲンドル ド", "guide.phon.53": "ニョンモン チョムクン ツォク ディ ニ", "guide.phon.54": "ラクカブ ツォルワル ジェパ テー", "guide.phon.55": "ラクニェ ギュルネ ゲトク チン", "guide.phon.56": "デド ソク キャン ジョムパル ジェ", "guide.phon.57": "デウェ デンパ イゴ ネ", "guide.phon.58": "ギュードゥ ナムヤン ミタン ンゴ", "guide.phon.59": "ソンナン ンゲンド ノパ ダク", "guide.phon.60": "デンパル ジェテ ニェワル シャク", "guide.phon.61": "ラマ ダンニ ドクパ レー", "guide.phon.62": "ケンポ ジェス テンパ ダン", "guide.phon.63": "ジクペ ケルデン ギュジェ ラ", "guide.phon.64": "デンパ デラク ニドゥ キェ", "guide.ko.1": "それゆえ、信などは懈怠を取り除くために修習する。", "guide.ko.2": "止（シャマタ）をことごとく具えた観（ヴィパシャナー）によって、", "guide.ko.3": "煩悩を完全に滅ぼしうることを知って、", "guide.ko.4": "まず最初に止（シャマタ）を求めるべきであり、それとともに", "guide.ko.5": "世間への執着を離れてこそ、歓喜が成就する。", "guide.ko.6": "愚かな者と縁を共にすれば、", "guide.ko.7": "必ず悪趣に堕ちることになり、", "guide.ko.8": "〔聖者と〕縁を共にしない所へ引き連れていくならば、", "guide.ko.9": "愚かな者に依ることに何の用があろうか。", "guide.ko.10": "愚かな者と交われば、愚かな者たちから", "guide.ko.11": "自らを褒め、他を貶め、", "guide.ko.12": "輪廻を喜ぶ話など、", "guide.ko.13": "不善はどうあっても必ず生じてくる。", "guide.ko.14": "森の鹿と鳥たちと、", "guide.ko.15": "木々は不快な言葉を語らない。", "guide.ko.16": "交われば安楽を与えてくれる者たちと、", "guide.ko.17": "いつか共に私が住まうことができるように。", "guide.ko.18": "洞窟か、空き寺か、あるいは", "guide.ko.19": "大きな木の下に身を置き、", "guide.ko.20": "いつか〔過ぎし日を〕振り返ることなく、", "guide.ko.21": "執着なくありうるだろうか。", "guide.ko.22": "我がものとして取る者のない地で、", "guide.ko.23": "もとより広々とした所で、", "guide.ko.24": "自由にふるまい、執着なく、", "guide.ko.25": "いつか私が住まうことができるように。", "guide.ko.26": "正念は所縁を忘れることの対治法である。", "guide.ko.27": "正知は昏沈と掉挙の対治法であり、正知によって昏沈と掉挙を正しく見極めるからである。", "guide.ko.28": "心の象を放てば、", "guide.ko.29": "無間地獄の害を及ぼすように、", "guide.ko.30": "調教されていない狂った象でさえ、", "guide.ko.31": "ここではそのような害をなすことはできない。", "guide.ko.32": "一切の正念の綱によって、", "guide.ko.33": "心の象を堅く縛るならば、", "guide.ko.34": "すべての恐れはなくなり、", "guide.ko.35": "すべての善は手に入るであろう。", "guide.ko.36": "念誦とあらゆる苦行を、", "guide.ko.37": "長い時間にわたって行っても、", "guide.ko.38": "心が他へ散乱して行ったものは、", "guide.ko.39": "真如を悟った方（仏陀）は無意味であると説かれた。", "guide.ko.40": "心を守ろうと願う者たちに、", "guide.ko.41": "「正念と正知を", "guide.ko.42": "あらん限りの努力で守りなさい」と、", "guide.ko.43": "私はこのように合掌して請う。", "guide.ko.44": "正知のない心を持つ者は、", "guide.ko.45": "聞と思と修を修めたとしても、", "guide.ko.46": "穴のあいた水瓶の水のように、", "guide.ko.47": "その正念はとどまらない。", "guide.ko.48": "学びを備え、信心があり、", "guide.ko.49": "精進を励む多くの者たちも、", "guide.ko.50": "正知を欠く過失によって、", "guide.ko.51": "堕落の泥濘を帯びるようになる。", "guide.ko.52": "正知なき盗賊たちは、", "guide.ko.53": "正念が損なわれるのに付け従い、", "guide.ko.54": "多くの福徳を積んだとしても、", "guide.ko.55": "盗賊に奪われるように悪趣に堕ちる。", "guide.ko.56": "煩悩というこの盗賊の群れは、", "guide.ko.57": "隙を狙っており、", "guide.ko.58": "隙を見つけると善を奪い、", "guide.ko.59": "善趣の命までも滅ぼしてしまう。", "guide.ko.60": "それゆえ、正念を心の門から", "guide.ko.61": "決して離さないようにすべきである。", "guide.ko.62": "たとえ失っても、悪趣の害を", "guide.ko.63": "思い起こして〔正念に〕近しく住するべきである。", "guide.ko.64": "師（ラマ）と共にあり、", "guide.ko.65": "親教師（和尚）の教えに従い、", "guide.ko.66": "畏れと敬意をもって恭しく仕える幸ある者には、", "guide.ko.67": "正念がたやすく生じる。", "guide.ko.68": "観想の対象（所縁）を「きわめて明瞭に修習する」とは、ふつう一般に修習するときに〔そこに〕対象が存在すると考えることでも、黒ずんでおぼろげな程度に〔対象を〕修習することでもない。<br>それは、所縁の形と色の特徴（性相）を明瞭に修習した力によって、その後に観想すべき対象がきわめて鮮明になるのである。<br>それゆえ、観想の対象を「きわめて明瞭に修習」しなければならない。", "guide.ko.69": "昏沈と掉挙の支配を受けないとは、観想の対象（所縁）をきわめて明瞭に修習するときに、この二つの支配を受けたまま修行してはならないということである。<br>それゆえ<strong>〔心が〕沈んだときは高め起こし、〔心が〕浮き立ったときは鎮め下ろすべきである。</strong>", "guide.ko.70": "吸う息・吐く息を念じるもの（出入息念）は、<br>〔自性は〕慧であり、〔依処は〕五地であり、〔所縁は〕風（息）である。<br>欲界に依り、外道にはないこれは、<br>数息観など六種である。", "guide.ko.71": "そのうち数息観とは、息を吸うこと・吐くことのそれぞれに心をとどめ、ただそれらの自性を誤りなく正念で数えることである。", "dim.label": "実修中の画面の明るさ", "dim.aria": "実修中の画面の明るさを選ぶ", "dim.100": "標準 (100%)", "dim.60": "少し暗く (60%)", "dim.30": "暗く (30%)", "dim.12": "最小 (12%)", "dim.hint": "実修中に画面を一度タップすると、5秒間明るくなります。", "wake.idle": "実修中は画面を点灯維持", "wake.active": "画面を点灯維持中", "wake.unavailable": "画面の点灯維持を準備中", "wake.unsupported": "このブラウザは画面の点灯維持に対応していません", "settings.note.wake": "実修中は画面が自動で消えないようにします。（対応ブラウザでのみ動作）", "settings.note.dim": "ウェブブラウザの特性上、画面の暗転はダークフィルターとして動作します。"}};
+
+// ---- Language (i18n) ------------------------------------------------------
+const LANG_KEY = "sgom_lang";
+const SUPPORTED_LANGS = ["ko", "en", "ja"];
+const LANG_CODE = { ko: "KO", en: "EN", ja: "JA" };
+const LANG_NAMES = {
+  ko: { ko: "한국어", en: "English", ja: "日本語" },
+  en: { ko: "Korean", en: "English", ja: "Japanese" },
+  ja: { ko: "韓国語", en: "英語", ja: "日本語" }
+};
+
+function detectDeviceLang() {
+  let list = [];
+  try {
+    if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+    else if (navigator.language) list = [navigator.language];
+  } catch (e) {}
+  for (let i = 0; i < list.length; i++) {
+    const code = String(list[i] || "").toLowerCase();
+    if (code.indexOf("ko") === 0) return "ko";
+    if (code.indexOf("ja") === 0) return "ja";
+    if (code.indexOf("en") === 0) return "en";
+  }
+  return "en";
+}
+
+function readLangPref() {
+  try {
+    const v = localStorage.getItem(LANG_KEY);
+    if (v === "auto" || SUPPORTED_LANGS.indexOf(v) !== -1) return v;
+  } catch (e) {}
+  return "auto";
+}
+
+let langPref = readLangPref();
+let deviceLang = detectDeviceLang();
+let LANG = langPref === "auto" ? deviceLang : langPref;
+
+function t(key) {
+  const dict = I18N[LANG] || I18N.ko;
+  if (dict && Object.prototype.hasOwnProperty.call(dict, key) && dict[key] !== undefined && dict[key] !== null && dict[key] !== "") return dict[key];
+  const fallback = I18N.ko[key];
+  return (fallback !== undefined && fallback !== null) ? fallback : key;
+}
+
+const staticKo = new Map();
+const ariaKo = new Map();
+const placeholderKo = new Map();
+const altKo = new Map();
+
+function captureOriginalTexts() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { staticKo.set(el, el.innerHTML); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { ariaKo.set(el, el.getAttribute("aria-label")); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { placeholderKo.set(el, el.getAttribute("placeholder")); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => { altKo.set(el, el.getAttribute("alt")); });
+}
+
+function localizedText(key, koValue) {
+  if (LANG === "ko") return koValue;
+  const dict = I18N[LANG] || {};
+  if (Object.prototype.hasOwnProperty.call(dict, key) && dict[key] !== undefined && dict[key] !== null && dict[key] !== "") return dict[key];
+  return koValue;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = LANG;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.innerHTML = localizedText(el.getAttribute("data-i18n"), staticKo.get(el));
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    el.setAttribute("aria-label", localizedText(el.getAttribute("data-i18n-aria"), ariaKo.get(el)));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.setAttribute("placeholder", localizedText(el.getAttribute("data-i18n-placeholder"), placeholderKo.get(el)));
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    el.setAttribute("alt", localizedText(el.getAttribute("data-i18n-alt"), altKo.get(el)));
+  });
+
+  renderBellStatus();
+  renderModalDesc();
+  updateTimerUI();
+  renderPosture();
+  renderLogs();
+  renderLanguageUI();
+  renderWakeBadge();
+  renderDim();
+}
+
+function setLanguagePref(value) {
+  langPref = (value === "ko" || value === "en" || value === "ja" || value === "auto") ? value : "auto";
+  try { localStorage.setItem(LANG_KEY, langPref); } catch (e) {}
+  deviceLang = detectDeviceLang();
+  LANG = langPref === "auto" ? deviceLang : langPref;
+  applyLanguage();
+}
+
+function renderLanguageUI() {
+  const code = document.getElementById("langCode");
+  if (code) code.textContent = LANG_CODE[LANG] || "KO";
+  document.querySelectorAll(".lang-opt").forEach(btn => {
+    const on = btn.getAttribute("data-lang-choice") === langPref;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  const autoLabel = document.getElementById("langAutoLabel");
+  if (autoLabel) {
+    autoLabel.innerHTML = t("lang.auto") + ' <span class="lang-sub">(' + LANG_NAMES[LANG][deviceLang] + ')</span>';
+  }
+}
+
+const POSTURE_POINTS = [
+  { n: 1, titleKey: "posture.1.title", tib: "རྐང་པ།", descKey: "posture.1.desc" },
+  { n: 2, titleKey: "posture.2.title", tib: "ལག་པ།", descKey: "posture.2.desc" },
+  { n: 3, titleKey: "posture.3.title", tib: "སྒལ་ཚིགས།", descKey: "posture.3.desc" },
+  { n: 4, titleKey: "posture.4.title", tib: "དཔུང་པ།", descKey: "posture.4.desc" },
+  { n: 5, titleKey: "posture.5.title", tib: "མགྲིན་པ།", descKey: "posture.5.desc" },
+  { n: 6, titleKey: "posture.6.title", tib: "ཁ་དང་ལྕེ།", descKey: "posture.6.desc" },
+  { n: 7, titleKey: "posture.7.title", tib: "མིག་གི་ལྟ་སྟངས།", descKey: "posture.7.desc" }
+];
+
+// State
+let selectedMins = Number(localStorage.getItem("pref:duration")) || 20;
+let intervalMins = Number(localStorage.getItem("pref:interval")) || 0;
+let prepSecs = localStorage.getItem("pref:prep2") !== null ? Number(localStorage.getItem("pref:prep2")) : 0;
+
+let mode = "idle"; // idle | prep | running | paused
+let totalSecs = selectedMins * 60;
+let remainSecs = totalSecs;
+let prepRemain = 0;
+let elapsedMedSecs = 0;
+let tickHandle = null;
+let lastTargetMs = 0;
+let breathCount = 1;
+let modalState = "명료·평온";
+let audioCtx = null;
+
+const sessionAudio = document.getElementById("sessionAudio");
+const bellStatus = document.getElementById("bellStatus");
+let sessionActiveAudio = false;
+let currentTrack = "";
+let bellStatusKey = "status.default";
+let bellStatusBlocked = false;
+
+function renderBellStatus() {
+  if (!bellStatus) return;
+  bellStatus.textContent = t(bellStatusKey) + (bellStatusBlocked ? t("status.blockedSuffix") : "");
+}
+
+function setBellStatusKey(key, blocked) {
+  bellStatusKey = key || "status.default";
+  bellStatusBlocked = !!blocked;
+  renderBellStatus();
+}
+
+// Single blessed <audio> element state machine for iOS WKWebView:
+// Plays cue -> on ended, seamlessly loops silence-loop.mp3 to keep audio session awake!
+sessionAudio.addEventListener("ended", () => {
+  if (sessionActiveAudio && currentTrack !== "silence") {
+    currentTrack = "silence";
+    sessionAudio.loop = true;
+    sessionAudio.volume = 0.01;
+    sessionAudio.src = "audio/silence-loop.mp3";
+    sessionAudio.play().catch(() => {});
+  }
+});
+
+function playTrack(src, labelKey, isLoop = false) {
+  try {
+    currentTrack = isLoop ? "silence" : src;
+    sessionAudio.pause();
+    sessionAudio.loop = isLoop;
+    sessionAudio.muted = false;
+    sessionAudio.volume = isLoop ? 0.01 : 1.0;
+    if (sessionAudio.getAttribute("src") !== src) {
+      sessionAudio.src = src;
+    }
+    sessionAudio.currentTime = 0;
+    const p = sessionAudio.play();
+    if (p && p.then) {
+      p.then(() => { if (labelKey) setBellStatusKey(labelKey, false); })
+       .catch(() => { if (labelKey) setBellStatusKey(labelKey, true); });
+    } else if (labelKey) {
+      setBellStatusKey(labelKey, false);
+    }
+  } catch (e) {}
+}
+
+function stopPrepCues() {
+  sessionActiveAudio = false;
+  try { sessionAudio.pause(); sessionAudio.currentTime = 0; } catch (e) {}
+}
+function stopKeepAlive() { stopPrepCues(); }
+function playBell(repeat = 1) {
+  if (repeat >= 3) {
+    playTrack("audio/bowl-3.mp3", "status.end3", false);
+  } else {
+    playTrack("audio/bowl-single.mp3", "status.mid1", false);
+  }
+}
+
+function formatTime(secs) {
+  const s = Math.max(0, Math.ceil(secs));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+  return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+}
+
+function updateTimerUI() {
+  syncPracticeScreen();
+  const ring = document.getElementById("progressRing");
+  const disp = document.getElementById("timeDisplay");
+  const phase = document.getElementById("phaseLabel");
+  const sub = document.getElementById("timeSub");
+  const startBtn = document.getElementById("startBtn");
+
+  if (mode === "prep") {
+    disp.textContent = formatTime(prepRemain);
+    phase.textContent = t("phase.prep");
+    sub.innerHTML = t("sub.prep");
+    ring.style.stroke = "var(--brass)";
+    const frac = prepSecs > 0 ? 1 - (prepRemain / prepSecs) : 1;
+    ring.style.strokeDashoffset = String(RING_LEN * (1 - frac));
+    startBtn.textContent = t("btn.pause");
+  } else if (mode === "running") {
+    disp.textContent = formatTime(remainSecs);
+    phase.textContent = t("phase.running");
+    sub.innerHTML = t("sub.running");
+    ring.style.stroke = "var(--maroon)";
+    const frac = totalSecs > 0 ? 1 - (remainSecs / totalSecs) : 1;
+    ring.style.strokeDashoffset = String(RING_LEN * (1 - frac));
+    startBtn.textContent = t("btn.pause");
+  } else if (mode === "paused") {
+    disp.textContent = formatTime(remainSecs);
+    phase.textContent = t("phase.paused");
+    sub.innerHTML = t("sub.paused");
+    ring.style.stroke = "var(--ink-soft)";
+    startBtn.textContent = t("btn.resume");
+  } else {
+    disp.textContent = formatTime(selectedMins * 60);
+    phase.textContent = t("phase.idle");
+    sub.innerHTML = t("sub.idle").replace("{m}", String(selectedMins));
+    ring.style.stroke = "var(--maroon)";
+    ring.style.strokeDashoffset = "0";
+    startBtn.textContent = t("btn.start");
+  }
+}
+
+function stopTick() {
+  if (tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+}
+
+function startTick() {
+  stopTick();
+  lastTargetMs = Date.now();
+  tickHandle = setInterval(() => {
+    const now = Date.now();
+    const dt = (now - lastTargetMs) / 1000;
+    lastTargetMs = now;
+
+    if (mode === "prep") {
+      prepRemain -= dt;
+      if (prepRemain <= 0) {
+        mode = "running";
+        // Start 3-strike bell already triggered synchronously via audioDelay10 / audioDelay30!
+      }
+      updateTimerUI();
+      return;
+    }
+
+    if (mode === "running") {
+      const prevElapsed = Math.floor(elapsedMedSecs);
+      elapsedMedSecs += dt;
+      remainSecs = Math.max(0, totalSecs - elapsedMedSecs);
+      const curElapsed = Math.floor(elapsedMedSecs);
+
+      // Interval bell check
+      if (intervalMins > 0 && remainSecs > 5) {
+        const iv = intervalMins * 60;
+        if (Math.floor(curElapsed / iv) > Math.floor(prevElapsed / iv)) {
+          playBell(1, 330);
+        }
+      }
+
+      if (remainSecs <= 0) {
+        stopTick();
+        stopPrepCues();
+        mode = "idle";
+        playBell(3, 264);
+        setTimeout(stopKeepAlive, 18000);
+        updateTimerUI();
+        openModal(selectedMins, "modal.desc.complete");
+        return;
+      }
+      updateTimerUI();
+    }
+  }, 250);
+}
+
+// Duration buttons
+document.querySelectorAll(".dur-btn").forEach(btn => {
+  btn.classList.toggle("active", Number(btn.dataset.min) === selectedMins);
+  btn.addEventListener("click", () => {
+    selectedMins = Number(btn.dataset.min);
+    try { localStorage.setItem("pref:duration", String(selectedMins)); } catch (e) {}
+    document.querySelectorAll(".dur-btn").forEach(b => b.classList.toggle("active", b === btn));
+    if (mode === "idle") {
+      totalSecs = selectedMins * 60;
+      remainSecs = totalSecs;
+      elapsedMedSecs = 0;
+    }
+    updateTimerUI();
+  });
+});
+
+// Select options
+const intervalSel = document.getElementById("intervalSel");
+const prepSel = document.getElementById("prepSel");
+intervalSel.value = String(intervalMins);
+prepSel.value = String(prepSecs);
+intervalSel.addEventListener("change", () => {
+  intervalMins = Number(intervalSel.value);
+  try { localStorage.setItem("pref:interval", String(intervalMins)); } catch (e) {}
+});
+prepSel.addEventListener("change", () => {
+  prepSecs = Number(prepSel.value);
+  try { localStorage.setItem("pref:prep2", String(prepSecs)); } catch (e) {}
+});
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  if (mode === "idle") {
+    totalSecs = selectedMins * 60;
+    remainSecs = totalSecs;
+    elapsedMedSecs = 0;
+    sessionActiveAudio = true;
+    if (prepSecs === 10) {
+      mode = "prep";
+      prepRemain = 10;
+      playTrack("audio/bowl-3-delay10.mp3", "status.pre10", false);
+    } else if (prepSecs === 30) {
+      mode = "prep";
+      prepRemain = 30;
+      playTrack("audio/bowl-3-delay30.mp3", "status.pre30", false);
+    } else {
+      mode = "running";
+      playTrack("audio/bowl-3.mp3", "status.start3", false);
+    }
+    startTick();
+  } else if (mode === "running" || mode === "prep") {
+    mode = "paused";
+    stopTick();
+    stopPrepCues();
+    setBellStatusKey("status.paused", false);
+  } else if (mode === "paused") {
+    mode = "running";
+    sessionActiveAudio = true;
+    playTrack("audio/silence-loop.mp3", "status.resumeWait", true);
+    startTick();
+  }
+  updateTimerUI();
+});
+
+document.getElementById("testBellBtn").addEventListener("click", () => {
+  sessionActiveAudio = false;
+  playTrack("audio/bowl-single.mp3", "status.preview", false);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  stopTick();
+  stopPrepCues();
+  setBellStatusKey("status.default", false);
+  mode = "idle";
+  totalSecs = selectedMins * 60;
+  remainSecs = totalSecs;
+  elapsedMedSecs = 0;
+  updateTimerUI();
+});
+
+// Breath counter (1~10)
+document.getElementById("breathBtn").addEventListener("click", () => {
+  breathCount = breathCount >= 10 ? 1 : breathCount + 1;
+  document.getElementById("breathNum").textContent = String(breathCount);
+});
+document.getElementById("breathReset").addEventListener("click", () => {
+  breathCount = 1;
+  document.getElementById("breathNum").textContent = "1";
+});
+
+// Tabs
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+}
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+document.getElementById("goPostureBtn").addEventListener("click", () => switchTab("posture"));
+document.getElementById("startFromPostureBtn").addEventListener("click", () => switchTab("timer"));
+
+// Thangka (소연) fullscreen viewer
+const thangkaModal = document.getElementById("thangkaModal");
+document.getElementById("thangkaImg").addEventListener("click", () => thangkaModal.classList.add("open"));
+document.getElementById("openThangkaBtn").addEventListener("click", () => thangkaModal.classList.add("open"));
+document.getElementById("closeThangkaBtn").addEventListener("click", () => thangkaModal.classList.remove("open"));
+thangkaModal.addEventListener("click", (e) => {
+  if (e.target === thangkaModal) thangkaModal.classList.remove("open");
+});
+document.getElementById("timerFromThangkaBtn").addEventListener("click", () => switchTab("timer"));
+
+// Posture checklist (per-item key in localStorage)
+function isPostureDone(n) {
+  try { return localStorage.getItem("posture:" + n) === "1"; } catch (e) { return false; }
+}
+function renderPosture() {
+  const list = document.getElementById("postureList");
+  let done = 0;
+  list.innerHTML = POSTURE_POINTS.map(pt => {
+    const ck = isPostureDone(pt.n);
+    if (ck) done++;
+    return `<li class="posture-item ${ck ? "checked" : ""}" data-n="${pt.n}">
+      <div class="p-num">${pt.n}</div>
+      <div>
+        <div class="p-title">${t(pt.titleKey)} <span class="p-tib">${pt.tib}</span></div>
+        <div class="p-desc">${t(pt.descKey)}</div>
+      </div>
+      <div class="p-check">✓</div>
+    </li>`;
+  }).join("");
+  document.getElementById("postureCount").textContent = t("posture.count").replace("{done}", String(done));
+  document.getElementById("postureMiniStatus").textContent = t("posture.mini").replace("{done}", String(done));
+  list.querySelectorAll(".posture-item").forEach(el => {
+    el.addEventListener("click", () => {
+      const n = el.dataset.n;
+      const next = !isPostureDone(n);
+      try {
+        if (next) localStorage.setItem("posture:" + n, "1");
+        else localStorage.removeItem("posture:" + n);
+      } catch (e) {}
+      renderPosture();
+    });
+  });
+}
+document.getElementById("postureClearBtn").addEventListener("click", () => {
+  POSTURE_POINTS.forEach(pt => { try { localStorage.removeItem("posture:" + pt.n); } catch (e) {} });
+  renderPosture();
+});
+
+// Guide display toggles
+const toggleTib = document.getElementById("toggleTib");
+const togglePhon = document.getElementById("togglePhon");
+if (localStorage.getItem("pref:hideTib") === "1") {
+  document.body.classList.add("hide-tib");
+  toggleTib.classList.remove("active");
+}
+if (localStorage.getItem("pref:hidePhon") === "1") {
+  document.body.classList.add("hide-phon");
+  togglePhon.classList.remove("active");
+}
+toggleTib.addEventListener("click", () => {
+  const hidden = document.body.classList.toggle("hide-tib");
+  toggleTib.classList.toggle("active", !hidden);
+  try { localStorage.setItem("pref:hideTib", hidden ? "1" : "0"); } catch (e) {}
+});
+togglePhon.addEventListener("click", () => {
+  const hidden = document.body.classList.toggle("hide-phon");
+  togglePhon.classList.toggle("active", !hidden);
+  try { localStorage.setItem("pref:hidePhon", hidden ? "1" : "0"); } catch (e) {}
+});
+
+// Logs (per-entry key in localStorage: log:<ts>)
+const STATE_KEYS = {
+  "명료·평온": "state.calm",
+  "혼침(가라앉음)": "state.dull",
+  "혼침": "state.dull",
+  "도거(들뜸)": "state.excite",
+  "도거": "state.excite"
+};
+function stateLabel(raw) {
+  if (!raw) return t("state.calm");
+  const key = STATE_KEYS[raw];
+  return key ? t(key) : raw;
+}
+
+function loadLogs() {
+  const items = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith("log:")) continue;
+      const obj = JSON.parse(localStorage.getItem(k));
+      if (obj && obj.mins) items.push({ key: k, ...obj });
+    }
+  } catch (e) {}
+  return items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+
+function renderLogs() {
+  const logs = loadLogs();
+  const totalMins = logs.reduce((s, r) => s + Number(r.mins || 0), 0);
+  document.getElementById("statCount").textContent = String(logs.length);
+  document.getElementById("statMins").textContent = String(totalMins);
+  document.getElementById("statAvg").textContent = logs.length ? String(Math.round(totalMins / logs.length)) : "0";
+
+  const ul = document.getElementById("logList");
+  if (!logs.length) {
+    ul.innerHTML = `<li style="font-size:16.5px;color:var(--ink-soft);text-align:center;padding:18px 0;">${t("log.empty")}</li>`;
+    return;
+  }
+  ul.innerHTML = logs.map(r => {
+    const dt = new Date(r.ts || Date.now());
+    const dateStr = `${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`;
+    return `<li class="log-item">
+      <div>
+        <div class="log-meta">${dateStr} · ${stateLabel(r.state)}</div>
+        <div class="log-title">${t("log.item").replace("{m}", String(r.mins))}</div>
+        ${r.memo ? `<div class="log-memo">${r.memo.replace(/</g,"&lt;")}</div>` : ""}
+      </div>
+      <button type="button" class="log-del" data-del="${r.key}" aria-label="${t("log.del")}">×</button>
+    </li>`;
+  }).join("");
+  ul.querySelectorAll("[data-del]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      try { localStorage.removeItem(btn.dataset.del); } catch (e) {}
+      renderLogs();
+    });
+  });
+}
+
+// Modal logic
+const modal = document.getElementById("logModal");
+let modalDescKey = "modal.desc.default";
+function renderModalDesc() {
+  const el = document.getElementById("modalDesc");
+  if (el) el.textContent = t(modalDescKey);
+}
+function openModal(mins, descKey) {
+  document.getElementById("modalMin").value = String(mins || selectedMins);
+  modalDescKey = descKey || "modal.desc.default";
+  renderModalDesc();
+  document.getElementById("modalMemo").value = "";
+  modal.classList.add("open");
+}
+document.getElementById("manualLogBtn").addEventListener("click", () => openModal(selectedMins, "modal.desc.manual"));
+document.getElementById("modalCloseBtn").addEventListener("click", () => modal.classList.remove("open"));
+document.querySelectorAll(".state-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    modalState = b.dataset.state;
+    document.querySelectorAll(".state-btn").forEach(x => x.classList.toggle("active", x === b));
+  });
+});
+document.getElementById("modalSaveBtn").addEventListener("click", () => {
+  const mins = Math.max(1, Number(document.getElementById("modalMin").value) || selectedMins);
+  const memo = document.getElementById("modalMemo").value.trim();
+  const ts = Date.now();
+  try {
+    localStorage.setItem("log:" + ts, JSON.stringify({ ts, mins, state: modalState, memo }));
+  } catch (e) {}
+  modal.classList.remove("open");
+  renderLogs();
+  switchTab("log");
+});
+
+// Settings sheet (language preference)
+const settingsModal = document.getElementById("settingsModal");
+document.getElementById("settingsBtn").addEventListener("click", () => {
+  renderLanguageUI();
+  settingsModal.classList.add("open");
+});
+document.getElementById("settingsCloseBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+settingsModal.addEventListener("click", (e) => {
+  if (e.target === settingsModal) settingsModal.classList.remove("open");
+});
+document.querySelectorAll(".lang-opt").forEach(btn => {
+  btn.addEventListener("click", () => { setLanguagePref(btn.getAttribute("data-lang-choice")); });
+});
+if (typeof window !== "undefined" && window.addEventListener) {
+  window.addEventListener("languagechange", () => {
+    if (langPref === "auto") {
+      deviceLang = detectDeviceLang();
+      LANG = deviceLang;
+      applyLanguage();
+    }
+  });
+}
+
+
+// ---- PWA: practice screen (Wake Lock + dim filter) --------------------------
+// Web pages cannot change the OS backlight, so "brightness" is a soft black
+// overlay: 100% -> 0, 60% -> 0.40, 30% -> 0.70, 12% -> 0.88 opacity.
+const DIM_OPACITY = { "100": 0, "60": 0.40, "30": 0.70, "12": 0.88 };
+const DIM_KEY = "pref:dim";
+const DIM_DEFAULT = "30";
+const DIM_PEEK_MS = 5000;
+let dimPref = DIM_DEFAULT;
+try {
+  const savedDim = localStorage.getItem(DIM_KEY);
+  if (savedDim !== null && DIM_OPACITY[savedDim] !== undefined) dimPref = savedDim;
+} catch (e) {}
+let dimPeekTimer = null;
+let dimShown = false;
+
+const dimOverlay = document.getElementById("dimOverlay");
+
+function isPracticeScreenOn() { return mode === "prep" || mode === "running"; }
+
+function clearDimPeek() {
+  if (dimPeekTimer) { clearTimeout(dimPeekTimer); dimPeekTimer = null; }
+}
+
+function renderDim() {
+  if (!isPracticeScreenOn()) clearDimPeek();
+  const strength = DIM_OPACITY[dimPref] !== undefined ? DIM_OPACITY[dimPref] : 0;
+  if (dimOverlay) {
+    dimOverlay.style.setProperty("--dim-strength", String(strength));
+    const show = isPracticeScreenOn() && strength > 0 && !dimPeekTimer;
+    if (show !== dimShown) {
+      dimOverlay.classList.toggle("on", show);
+      dimShown = show;
+    }
+  }
+  document.querySelectorAll(".dim-opt").forEach(btn => {
+    const on = btn.getAttribute("data-dim") === dimPref;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+// A single tap on the practice screen brings the brightness back for 5 seconds.
+function peekDim() {
+  if (!isPracticeScreenOn() || !(DIM_OPACITY[dimPref] > 0) || !dimOverlay) return;
+  clearDimPeek();
+  if (dimShown) {
+    dimOverlay.classList.remove("on");
+    dimShown = false;
+  }
+  dimPeekTimer = setTimeout(() => { dimPeekTimer = null; renderDim(); }, DIM_PEEK_MS);
+}
+
+document.querySelectorAll(".dim-opt").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.getAttribute("data-dim");
+    if (DIM_OPACITY[v] === undefined) return;
+    dimPref = v;
+    try { localStorage.setItem(DIM_KEY, dimPref); } catch (e) {}
+    clearDimPeek();
+    renderDim();
+  });
+});
+
+// Taps on controls (buttons, selects, links, sheets) are left to the controls.
+const DIM_PEEK_EVENT = (typeof window !== "undefined" && window.PointerEvent) ? "pointerup" : "click";
+document.addEventListener(DIM_PEEK_EVENT, (ev) => {
+  if (!isPracticeScreenOn()) return;
+  const target = ev.target;
+  if (target && target.closest && target.closest("button, a, select, input, textarea, label, summary, [role='button'], .modal-backdrop")) return;
+  peekDim();
+});
+
+const wakeLockState = {
+  want: false,
+  pending: false,
+  sentinel: null,
+  retryAt: 0,
+  supported: !!(typeof navigator !== "undefined" && navigator.wakeLock && typeof navigator.wakeLock.request === "function")
+};
+
+function renderWakeBadge() {
+  const badge = document.getElementById("wakeBadge");
+  const dot = document.getElementById("wakeDot");
+  const item = document.getElementById("wakeItem");
+  if (badge) {
+    let key = "wake.idle";
+    if (!wakeLockState.supported) key = "wake.unsupported";
+    else if (wakeLockState.sentinel) key = "wake.active";
+    else if (wakeLockState.want) key = "wake.unavailable";
+    const text = t(key);
+    if (badge.textContent !== text) badge.textContent = text;
+  }
+  if (dot) dot.classList.toggle("on", !!wakeLockState.sentinel);
+  if (item) item.classList.toggle("off", !wakeLockState.supported);
+}
+
+function acquireWakeLock() {
+  const w = wakeLockState;
+  if (!w.want || w.sentinel || w.pending || !w.supported) return;
+  if (document.visibilityState === "hidden") return;
+  if (Date.now() < w.retryAt) return;
+  w.pending = true;
+  let request;
+  try {
+    request = navigator.wakeLock.request("screen");
+  } catch (e) {
+    w.pending = false;
+    w.retryAt = Date.now() + 10000;
+    renderWakeBadge();
+    return;
+  }
+  Promise.resolve(request).then((sentinel) => {
+    w.pending = false;
+    if (!w.want || !sentinel) {
+      try { if (sentinel && sentinel.release) { const p = sentinel.release(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+      renderWakeBadge();
+      return;
+    }
+    w.sentinel = sentinel;
+    try {
+      sentinel.addEventListener("release", () => {
+        if (w.sentinel === sentinel) {
+          w.sentinel = null;
+          w.retryAt = Date.now() + 5000;
+          renderWakeBadge();
+        }
+      });
+    } catch (e) {}
+    renderWakeBadge();
+  }).catch(() => {
+    // Unsupported context, low battery, permission, ... stay quiet; never stop the timer.
+    w.pending = false;
+    w.sentinel = null;
+    w.retryAt = Date.now() + 10000;
+    renderWakeBadge();
+  });
+}
+
+function releaseWakeLock() {
+  const w = wakeLockState;
+  const sentinel = w.sentinel;
+  w.sentinel = null;
+  if (sentinel) {
+    try { const p = sentinel.release(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+  renderWakeBadge();
+}
+
+function setWakeActive(on) {
+  const w = wakeLockState;
+  w.want = !!on;
+  if (on) { w.retryAt = 0; acquireWakeLock(); } else { releaseWakeLock(); }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    wakeLockState.retryAt = 0;
+    acquireWakeLock();
+  }
+});
+
+function syncPracticeScreen() {
+  const on = isPracticeScreenOn();
+  if (on !== wakeLockState.want) setWakeActive(on);
+  else if (on && !wakeLockState.sentinel) acquireWakeLock();
+  renderDim();
+}
+
+// Register the service worker for offline use (http/https only, silent on failure).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch (e) {}
+  });
+}
+
+// Boot
+captureOriginalTexts();
+applyLanguage();
+</script>
+</body>
+</html>

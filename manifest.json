@@ -1,0 +1,39 @@
+{
+  "name": "불교 명상 곰 (སྒོམ།)",
+  "short_name": "불교 명상 곰",
+  "description": "금암불학선원(쎄르닥링) 명상 지침서 1 기반의 불교 명상 타이머 — 싱잉볼 타종, 7지좌법, 소연경, 수행 기록",
+  "lang": "ko",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#f7f6f2",
+  "background_color": "#f7f6f2",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
