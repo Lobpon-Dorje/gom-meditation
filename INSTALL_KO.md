@@ -1,12 +1,14 @@
 # 불교 명상 곰 (སྒོམ།) — 홈 화면에 추가하기 (웹 앱)
 
-이 폴더는 그대로 정적 호스팅에 올리면 되는 **PWA 웹 앱**입니다.
+이 폴더는 그대로 정적 호스팅에 올리면 되는 **PWA 웹 앱**이며, 지금은 GitHub Pages에 배포되어 있습니다.
+
+- **라이브 주소**: https://lobpon-dorje.github.io/gom-pwa/
 아이폰·안드로이드 모두 브라우저에서 열고 "홈 화면에 추가"만 하면 앱처럼 쓸 수 있습니다.
 (앱스토어·플레이스토어 설치가 아닙니다. 한 번 열어 두면 인터넷이 없어도 타이머와 종소리가 동작합니다.)
 
 ## 아이폰 (Safari) — 네 번만 누르면 끝
 
-1. 아이폰 **사파리(Safari)**에서 안내받은 주소를 엽니다.
+1. 아이폰 **사파리(Safari)** 주소창에 **https://lobpon-dorje.github.io/gom-pwa/** 를 입력해 엽니다.
    (카카오톡·문자로 받은 주소라면 오른쪽 위 `⋯` → `Safari로 열기`)
 2. 화면 **아래 가운데**의 **공유 버튼**(네모에서 화살표가 위로 나온 모양)을 누릅니다.
 3. 올라오는 메뉴를 아래로 조금 내려 **「홈 화면에 추가」**를 누릅니다.
@@ -31,7 +33,7 @@
 ## 배포 방법 (무료 정적 호스팅, 1줄)
 
 - **Cloudflare Pages** (가장 간단): `npx wrangler pages deploy dist/sgom-pwa --project-name sgom-pwa` → `https://sgom-pwa.pages.dev`
-- **GitHub Pages**: `dist/sgom-pwa` 폴더 내용을 저장소(예: `sgom-pwa`)에 올리고 Settings → Pages → Branch `main` / `/ (root)` 저장 → `https://<계정>.github.io/sgom-pwa/`
+- **GitHub Pages** (현재 배포): `dist/sgom-pwa` 폴더 내용을 `Lobpon-Dorje/gom-pwa` 저장소 `main` 브랜치(루트)에 올리고 Settings → Pages → Branch `main` / `/ (root)` 저장 → `https://lobpon-dorje.github.io/gom-pwa/`
 - 두 방식 모두 별도 서버 설정 없이 `index.html`·`sw.js`·`manifest.json`이 상대 경로로 동작합니다. (HTTPS라서 Service Worker·Wake Lock이 모두 켜집니다.)
 
 ## 폴더 구성
