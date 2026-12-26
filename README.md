@@ -4,13 +4,13 @@
 싱잉볼 타종, 7지좌법, 소연경(탱화), 수행 기록을 담았고, 홈 화면에 추가하면 오프라인에서도 타이머와 종소리가 동작합니다.
 
 - **기관**: Serdrak Ling Buddhist Meditation Center (금암불학선원 · 쎄르닥링)
-- **라이브 주소**: https://lobpon-dorje.github.io/gom-pwa/
+- **라이브 주소**: https://lobpon-dorje.github.io/gom-meditation/
 - **블로그**: https://blog.naver.com/serdrak
 - **문의**: svatantrika0816@gmail.com
 
 ## 아이폰(Safari) 홈 화면에 추가하기
 
-1. 사파리에서 https://lobpon-dorje.github.io/gom-pwa/ 를 엽니다.
+1. 사파리에서 https://lobpon-dorje.github.io/gom-meditation/ 를 엽니다.
 2. 화면 아래 가운데의 **공유 버튼**을 누릅니다.
 3. 메뉴를 조금 내려 **「홈 화면에 추가」**를 누릅니다.
 4. 오른쪽 위 **「추가」**를 누르면 홈 화면에 곰 아이콘이 생깁니다.
