@@ -966,6 +966,14 @@ html[lang="en"] .tab-btn { font-size: 14px; letter-spacing: -0.03em; }
 @media (max-width: 359px) {
   html[lang="ja"] .tab-btn, html[lang="en"] .tab-btn { font-size: 12px; }
 }
+/* English title: keep "Buddhist Meditation Gom (སྒོམ།)" on one line at every phone width.
+   The title scales with the content width (viewport minus the 36px wrap padding) and leaves
+   about 7% margin; the Tibetan span stays 19px / weight 400 / var(--brass) as before. */
+html[lang="en"] header h1 {
+  font-size: 24px;
+  font-size: min(29px, calc((100vw - 36px) * 0.074));
+  white-space: nowrap;
+}
 html[lang="en"] .verse-ko, html[lang="ja"] .verse-ko,
 html[lang="en"] .time-sub, html[lang="ja"] .time-sub,
 html[lang="en"] .thangka-note, html[lang="ja"] .thangka-note,
