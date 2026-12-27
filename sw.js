@@ -3,7 +3,7 @@
  * meditation timer, bells and log work offline. Bump CACHE_VERSION when any
  * precached file changes.
  */
-const CACHE_VERSION = "sgom-pwa-v4";
+const CACHE_VERSION = "sgom-pwa-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
